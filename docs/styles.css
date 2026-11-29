@@ -1,7 +1,7 @@
 /* VOICE   product launch, calm and exact: a finance tool people trust with their money
    IDEA    the app's own instrument panel at night, shown on the three devices it runs on
    PICTURE Mac, iPad and iPhone together, showing real Selnora screens with sample data
-   COLOUR  near-black ground, mint #40E3B5 from the logo as the one accent, soft white ink
+   COLOUR  near-black ground, mint #63EFD0 from the brand kit (gradient #A0FFE2 to #00BBAA) as the one accent, soft white ink
    TYPE    Manrope 700 for headings, Inter for text
    LAYOUT  title across the top, devices beneath at full width; feature rows alternate text and screen; stacks below 760px */
 
@@ -12,13 +12,13 @@
 @font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2")}
 
-:root{--maxw:1240px;--gut:max(5vw,18px);color-scheme:dark;--bg:#07090b;--panel:#0d1115;--panel2:#11161b;--line:#1d252c;--line2:#2a343c;--ink:#eef4f3;--dim:#b7c5c8;--mute:#7f8f94;--mint:#40e3b5;--mint2:#27bc99;--amber:#f5a524;--red:#f87171}
+:root{--maxw:1240px;--gut:max(5vw,18px);color-scheme:dark;--bg:#07090b;--panel:#0d1115;--panel2:#11161b;--line:#1d252c;--line2:#2a343c;--ink:#eef4f3;--dim:#b7c5c8;--mute:#7f8f94;--mint:#63efd0;--mint2:#00bbaa;--amber:#f5a524;--red:#f87171}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--mint)}
-a:hover{color:#7df0cf}
+a:hover{color:#a0ffe2}
 :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 h1,h2,h3{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(40px,6.4vw,76px)}
@@ -36,7 +36,7 @@ p{margin:0}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s}
 .btn.primary{background:var(--mint);color:#04120d}
-.btn.primary:hover{background:#6eeccb;color:#04120d}
+.btn.primary:hover{background:#8ff6dc;color:#04120d}
 .btn.ghost{border-color:var(--line2);color:var(--ink)}
 .btn.ghost:hover{border-color:var(--mint);color:var(--ink)}
 .btn svg{width:18px;height:18px}
@@ -44,7 +44,7 @@ p{margin:0}
 /* nav */
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;flex-wrap:wrap}
-.nav .logo img{height:28px;width:auto}
+.nav .logo img{height:36px;width:auto}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
 .nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--dim);text-decoration:none;font-size:15px;border-radius:8px}
 .nav ul a:hover,.nav ul a[aria-current=page]{color:var(--ink);background:var(--panel2)}
@@ -160,7 +160,7 @@ p{margin:0}
 .closing .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
 footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--mute);font-size:14px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
-footer img{height:26px;width:auto;margin-bottom:12px}
+footer img{height:38px;width:auto;margin-bottom:12px}
 footer h4{margin:0 0 10px;color:var(--ink);font-size:14px;font-weight:600}
 footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 footer a{color:var(--dim);text-decoration:none}
