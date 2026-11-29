@@ -139,7 +139,8 @@ p{margin:0}
 @media(max-width:760px){.price{grid-template-columns:minmax(0,1fr)}}
 
 /* faq */
-.faq{display:grid;gap:12px;margin-top:32px;max-width:880px}
+/* questions span the same width as the two pricing cards above them */
+.faq{display:grid;gap:12px;margin-top:32px}
 .faq details{border:1px solid var(--line2);border-radius:14px;background:var(--panel)}
 .faq summary{cursor:pointer;list-style:none;padding:18px 54px 18px 22px;font-weight:600;font-size:17px;position:relative;min-height:44px}
 .faq summary::-webkit-details-marker{display:none}
