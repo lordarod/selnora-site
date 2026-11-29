@@ -68,8 +68,9 @@ p{margin:0}
 .iphone{position:absolute;left:0;bottom:0;width:15%;border:7px solid #1a1f24;border-radius:30px;background:#000;overflow:hidden;box-shadow:0 0 0 1px #2b333a,0 24px 60px rgba(0,0,0,.6)}
 .iphone img{border-radius:22px}
 .ipad img{border-radius:12px}
-.devices .caption{margin-top:18px;text-align:center;font-size:14px;color:var(--mute)}
-@media(max-width:760px){.devices{padding-inline:3%}.mac{width:100%;margin:0}.mac .base{margin:0 -3%}.ipad{display:none}.iphone{width:27%;left:auto;right:0;bottom:20%}.devices .caption{text-align:left;padding-right:30%}}
+/* caption sits centred under the MacBook (which is offset left to make room for the iPad) */
+.devices .caption{width:78%;margin:18px 0 0 4%;text-align:center;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.devices{padding-inline:3%}.mac{width:100%;margin:0}.mac .base{margin:0 -3%}.ipad{display:none}.iphone{width:27%;left:auto;right:0;bottom:20%}.devices .caption{width:auto;margin-left:0;text-align:left;padding-right:30%}}
 
 /* trust strip */
 .strip{border-block:1px solid var(--line);background:var(--panel)}
