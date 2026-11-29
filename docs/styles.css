@@ -167,6 +167,16 @@ footer a{color:var(--dim);text-decoration:none}
 footer a:hover{color:var(--mint)}
 footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
+footer .origin{margin:6px 0 0;font-size:13px;color:var(--mute);letter-spacing:.02em}
+footer .origin::before{content:"";display:inline-block;width:14px;height:1px;background:var(--mint);vertical-align:middle;margin-right:8px;opacity:.7}
+/* desktop: Product sits next to Help, and Help is centred over "A planning tool, not financial advice." */
+@media(min-width:701px){
+footer .wrap{grid-template-columns:minmax(0,1fr) auto auto;column-gap:64px}
+footer .wrap>div:nth-child(3){justify-self:center}
+footer .legal{display:grid;grid-template-columns:subgrid;column-gap:64px;align-items:center}
+footer .legal span:first-child{grid-column:1/3}
+footer .legal span:last-child{grid-column:3;white-space:nowrap}
+}
 
 /* legal and support pages */
 .doc{max-width:780px;padding:clamp(40px,6vw,80px) 0 80px}
