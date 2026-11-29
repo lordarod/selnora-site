@@ -12,7 +12,7 @@
 @font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2")}
 
-:root{color-scheme:dark;--bg:#07090b;--panel:#0d1115;--panel2:#11161b;--line:#1d252c;--line2:#2a343c;--ink:#eef4f3;--dim:#b7c5c8;--mute:#7f8f94;--mint:#40e3b5;--mint2:#27bc99;--amber:#f5a524;--red:#f87171}
+:root{--maxw:1240px;--gut:max(5vw,18px);color-scheme:dark;--bg:#07090b;--panel:#0d1115;--panel2:#11161b;--line:#1d252c;--line2:#2a343c;--ink:#eef4f3;--dim:#b7c5c8;--mute:#7f8f94;--mint:#40e3b5;--mint2:#27bc99;--amber:#f5a524;--red:#f87171}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -25,7 +25,9 @@ h1{font-size:clamp(40px,6.4vw,76px)}
 h2{font-size:clamp(30px,3.6vw,46px)}
 h3{font-size:21px;line-height:1.25}
 p{margin:0}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 var(--gut)}
+@media(min-width:1800px){:root{--maxw:1400px;--gut:72px}}
+@media(min-width:2600px){:root{--maxw:1560px}html{font-size:18px}}
 .band{padding:clamp(56px,8vw,112px) 0}
 .lede{font-size:clamp(17px,1.6vw,20px);color:var(--dim);max-width:60ch}
 .muted{color:var(--mute)}
@@ -72,11 +74,12 @@ p{margin:0}
 /* trust strip */
 .strip{border-block:1px solid var(--line);background:var(--panel)}
 .strip ul{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;margin:0;padding:0}
+.strip .wrap{padding-inline:var(--gut)}
 .strip li{padding:22px 24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
-.strip li:first-child{border-left:0}
+.strip li:first-child{border-left:0;padding-left:0}
 .strip b{font-family:Manrope,Inter,sans-serif;font-size:18px}
 .strip span{color:var(--mute);font-size:14px}
-@media(max-width:860px){.strip ul{grid-template-columns:repeat(2,minmax(0,1fr))}.strip li:nth-child(3){border-left:0}.strip li:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:860px){.strip ul{grid-template-columns:repeat(2,minmax(0,1fr))}.strip li:nth-child(3){border-left:0;padding-left:0}.strip li:nth-child(n+3){border-top:1px solid var(--line)}}
 
 /* feature rows */
 .rows{display:flex;flex-direction:column;gap:clamp(64px,8vw,112px)}
@@ -85,15 +88,23 @@ p{margin:0}
 .row.flip .text{order:2}
 .row .text{display:flex;flex-direction:column;gap:16px}
 .row .text p{color:var(--dim);font-size:17px}
+.row.wide{grid-template-columns:minmax(0,1fr)}
+.row.wide .text{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 56px;align-items:start}
+.row.wide .text h2{grid-column:1/-1}
+.row.wide .text ul{margin:0}
+.row .shot{justify-self:center;width:100%}
 .row ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .row li{padding-left:26px;position:relative;color:var(--dim)}
 .row li::before{content:"";position:absolute;left:2px;top:.62em;width:12px;height:6px;border-left:2px solid var(--mint);border-bottom:2px solid var(--mint);transform:rotate(-45deg)}
 .shot{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .shot.phone{max-width:300px;margin:0 auto;border-radius:36px;border:7px solid #1a1f24}
-@media(max-width:760px){.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row.flip .text{order:0}}
+@media(max-width:760px){.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row.flip .text{order:0}.row.wide .text{grid-template-columns:minmax(0,1fr)}}
 
 /* gallery */
-.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:min(78%,760px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(5vw,18px) 18px;scrollbar-width:thin}
+/* gallery lines up with the page column at every width, and centres its items on wide screens */
+.gallery{--edge:calc(max(0px,(100vw - var(--maxw)) / 2) + var(--gut));display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,760px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px var(--edge) 18px;scroll-padding-inline:var(--edge);scrollbar-width:thin}
+.gallery .shot{aspect-ratio:16/10}
+.gallery .shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
 .gallery figure{margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
 .gallery figcaption{color:var(--dim);font-size:15px}
 .gallery figcaption b{color:var(--ink);font-weight:600}
