@@ -108,8 +108,9 @@ p{margin:0}
 .gallery .shot img{width:100%;height:100%;object-fit:cover;object-position:top center}
 /* wide and ultrawide screens: all four fit, so show them as one centred row with no scrolling or arrows */
 @media(min-width:2200px){
-.gallery{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;max-width:2400px;margin:0 auto;padding:8px var(--gut) 18px;scroll-snap-type:none}
-.gal-head.wrap{max-width:2400px}
+.gallery{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;max-width:3300px;margin:0 auto;padding:8px var(--gut) 18px;gap:28px;scroll-snap-type:none}
+.gal-head.wrap{max-width:3300px}
+.gallery figcaption{font-size:16px}
 .gal-head .gal-btns{display:none}
 }
 .gallery figure{margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}

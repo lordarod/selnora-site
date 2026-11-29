@@ -8,7 +8,13 @@
 <meta name="theme-color" content="#07090b">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=20261129d">
+<link rel="stylesheet" href="styles.css?v=20261129e">
+<script>
+/* a refresh always starts at the top of the page; shared links to a section (#pricing) still open there */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+(() => { const n = performance.getEntriesByType("navigation")[0];
+  if (n && n.type === "reload") { if (location.hash) history.replaceState(null, "", location.pathname + location.search); addEventListener("load", () => scrollTo({ top: 0, behavior: "instant" })); scrollTo(0, 0); } })();
+</script>
 </head>
 <body>
 <header class="nav">
