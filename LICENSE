@@ -1,0 +1,15 @@
+Copyright (c) 2026 Selnora Finance. All rights reserved.
+
+This repository contains the source of the website at https://selnora.app,
+including its text, design, layout, styles, logos, images and screenshots.
+
+No license is granted. You may view this code on GitHub, but you may not
+copy, modify, publish, distribute, sublicense or sell any part of it, or
+use the Selnora name, logo or branding, without prior written permission
+from Selnora Finance.
+
+Contact: support@selnora.app
+
+Third-party components keep their own licenses:
+- Inter font: SIL Open Font License 1.1 (docs/fonts/LICENSE-Inter.txt)
+- Manrope font: SIL Open Font License 1.1 (docs/fonts/LICENSE-Manrope.txt)
