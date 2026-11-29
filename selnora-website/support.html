@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support · Selnora</title>
+<meta name="description" content="Contact Selnora Finance technical support at support@selnora.app.">
+<meta name="theme-color" content="#07090b">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Selnora Finance home"><img src="img/logo.svg" alt="Selnora Finance" width="168" height="28"></a>
+    <ul>
+      <li><a href="./#features">Features</a></li>
+      <li><a href="./#privacy">Privacy</a></li>
+      <li><a href="./#pricing">Pricing</a></li>
+      <li><a href="./#faq">FAQ</a></li>
+      <li><a href="support.html" aria-current="page">Support</a></li>
+    </ul>
+    <a class="btn primary" href="./#beta">Join the beta</a>
+  </div>
+</header>
+<main class="wrap"><article class="doc">
+<h1>Support</h1>
+<p class="meta">Help with the Selnora app on Mac, iPad and iPhone.</p>
+<div class="contact">
+  <span class="muted">Email technical support</span>
+  <span class="addr">support@selnora.app</span>
+  <div style="display:flex;gap:12px;flex-wrap:wrap">
+    <a class="btn primary" href="mailto:support@selnora.app?subject=Selnora%20support">Email support</a>
+    <button class="btn ghost" type="button" id="copy" style="cursor:pointer;background:none">Copy address</button>
+  </div>
+  <p class="small muted" id="copied" aria-live="polite">In the app, Settings → Support fills in your app version and device for you.</p>
+</div>
+
+<h2>What to include</h2>
+<ul>
+<li>What happened, what you expected, and the steps to get there</li>
+<li>Your device (Mac, iPad or iPhone) and the app version from Settings → Support</li>
+<li>A screenshot helps. Tap the eye button first to hide your amounts.</li>
+</ul>
+<p>Please never send passwords, bank sign-ins, account numbers, Plaid secrets or AI keys. We will never ask for them.</p>
+
+<h2>Common topics</h2>
+<div class="topics">
+  <div><h3>Connecting a bank or card</h3><p>Settings → Banking Connectors has a step-by-step guide to creating your free Plaid account and connecting banks, cards and brokerages.</p></div>
+  <div><h3>Importing transactions</h3><p>Settings → Transactions CSV imports files from your bank or card. Duplicates are flagged and categories suggested.</p></div>
+  <div><h3>Scanning receipts</h3><p>Transactions → Scan receipt. For faded receipts, Improve with AI can help if you've connected a provider.</p></div>
+  <div><h3>The AI assistant</h3><p>Settings → AI Assistant connects your own Claude, OpenAI or Gemini key and sets what it may see.</p></div>
+  <div><h3>Backups and a new device</h3><p>Settings → Your Data exports a backup file you can import on another device.</p></div>
+  <div><h3>Security concerns</h3><p>Found a security issue? Email us with "Security" in the subject. Please don't share it publicly until we've replied.</p></div>
+</div>
+
+<h2>Privacy</h2>
+<p>Your financial data stays on your devices, so support can't see it. Read the <a href="privacy.html">privacy policy</a> for details.</p>
+</article></main>
+<footer>
+  <div class="wrap">
+    <div><img src="img/logo.svg" alt="Selnora Finance" width="156" height="26"><p>See your money clearly.</p></div>
+    <div><h4>Product</h4><ul><li><a href="./#features">Features</a></li><li><a href="./#privacy">Privacy</a></li><li><a href="./#pricing">Pricing</a></li><li><a href="./#faq">FAQ</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="mailto:support@selnora.app">support@selnora.app</a></li></ul></div>
+    <div class="legal"><span>© 2026 Selnora Finance</span><span>A planning tool, not financial advice.</span></div>
+  </div>
+</footer>
+<script>
+{
+  const b = document.getElementById("copy"), m = document.getElementById("copied");
+  b.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText("support@selnora.app"); m.textContent = "Copied support@selnora.app"; }
+    catch { m.textContent = "Copy it from above: support@selnora.app"; }
+  });
+}
+</script>
+</body>
+</html>
