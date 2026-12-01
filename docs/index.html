@@ -24,7 +24,7 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
-<link rel="stylesheet" href="styles.css?v=duo2">
+<link rel="stylesheet" href="styles.css?v=duo3">
 <script>
 /* a refresh always starts at the top of the page; shared links to a section (#pricing) still open there */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -85,7 +85,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     <div class="text">
       <p class="duo-kicker"><span></span>Ready for iPhone Duo</p>
       <h2 id="duo-title">One app. Folded or open.</h2>
-      <p>Folded, Selnora is the iPhone app you know. Open it, and the same screens spread out: your figures three across, health at a glance, nothing new to learn.</p>
+      <p>Folded, Selnora is the iPhone app you know. Open it, and the same screens spread across the wide display, so you see more of every page at once. Nothing new to learn.</p>
       <div class="duo-switch" role="group" aria-label="Show iPhone Duo">
         <button type="button" data-pose="open" aria-pressed="true">Open</button>
         <button type="button" data-pose="folded" aria-pressed="false">Folded</button>
@@ -93,16 +93,19 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       </div>
       <ul>
         <li>The same tabs and tab bar, folded or open</li>
-        <li>Held sideways, it keeps the iPhone design, just wider</li>
+        <li>Sideways, open or folded, it keeps the iPhone design</li>
         <li>Your data still stays on your devices</li>
       </ul>
     </div>
     <div class="duo-stage">
-      <div class="duo-dev" id="duo-dev" data-pose="open">
-        <img class="duo-folded" src="img/duo-folded.webp?v=duo1" width="932" height="1356" alt="Selnora on iPhone Duo folded: net worth and cash available, Financial Health and the tab bar" loading="lazy">
-        <img class="duo-open" src="img/duo-open.webp?v=duo1" width="1338" height="1902" alt="Selnora on iPhone Duo open: all seven figures three across, Financial Health, Expenses and the tab bar" loading="lazy">
-        <i class="duo-crease" aria-hidden="true"></i>
-        <i class="duo-sheen" aria-hidden="true"></i>
+      <div class="duo-l" id="duo-dev" data-pose="open" role="img" aria-label="Selnora on iPhone Duo held sideways. Open: the wide dashboard with the floating tab bar. Folded: the same dashboard on the outer screen.">
+        <div class="duo-spin">
+          <div class="duo-half duo-left"><div class="duo-scr"></div><i class="duo-shade"></i></div>
+          <div class="duo-half duo-right">
+            <div class="duo-face duo-front"><div class="duo-scr"></div></div>
+            <div class="duo-face duo-back"><div class="duo-outer"><img src="img/duo-land-folded.webp?v=duo3" width="1356" height="932" alt="" loading="lazy"></div></div>
+          </div>
+        </div>
       </div>
       <p class="duo-cap">Real Selnora screens with sample data.</p>
     </div>

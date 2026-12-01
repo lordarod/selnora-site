@@ -199,7 +199,7 @@ footer .legal span:last-child{grid-column:3;white-space:nowrap}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 
 /* iPhone Duo section: a phone that opens into a wider screen. Device drawn in CSS (no product imagery); screens are real app captures. */
-.duo .row{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.duo .row{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .duo-kicker{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mint)}
 .duo-kicker span{width:7px;height:7px;border-radius:9px;background:var(--mint);box-shadow:0 0 12px var(--mint)}
 .duo-switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;width:max-content;padding:4px;border:1px solid var(--line2);border-radius:999px;background:var(--panel)}
@@ -207,19 +207,34 @@ footer .legal span:last-child{grid-column:3;white-space:nowrap}
 .duo-switch button[aria-pressed=true]{color:#05211b}
 .duo-switch i{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(180deg,#a0ffe2,var(--mint));box-shadow:0 8px 24px -10px var(--mint);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
 .duo-switch[data-pose=folded] i{transform:translateX(100%)}
-.duo-stage{display:flex;flex-direction:column;align-items:center;gap:14px;min-height:clamp(420px,46vw,600px);justify-content:center;background:radial-gradient(60% 55% at 50% 50%,rgba(99,239,208,.13),transparent 70%)}
-.duo-dev{--w:clamp(260px,27vw,380px);position:relative;width:var(--w);aspect-ratio:669/951;border-radius:calc(var(--w)*.085);padding:calc(var(--w)*.022);background:linear-gradient(160deg,#2a343c,#0e1317 40%,#1a2228);box-shadow:0 0 0 1px #3a464f,0 40px 80px -30px rgba(0,0,0,.9),0 0 60px -20px rgba(99,239,208,.35);transition:width .7s cubic-bezier(.65,0,.25,1),aspect-ratio .7s cubic-bezier(.65,0,.25,1),border-radius .7s}
-.duo-dev[data-pose=folded]{--w:clamp(190px,19vw,266px);aspect-ratio:466/678}
-.duo-dev img{position:absolute;inset:calc(var(--w)*.022);width:calc(100% - var(--w)*.044);height:calc(100% - var(--w)*.044);object-fit:cover;object-position:top;border-radius:calc(var(--w)*.065);transition:opacity .45s ease .15s}
-.duo-dev[data-pose=open] .duo-folded,.duo-dev[data-pose=folded] .duo-open{opacity:0;transition-delay:0s}
-.duo-crease{position:absolute;left:calc(var(--w)*.022);right:calc(var(--w)*.022);top:50%;height:10px;transform:translateY(-50%);background:linear-gradient(180deg,transparent,rgba(255,255,255,.05) 45%,rgba(0,0,0,.25) 55%,transparent);pointer-events:none;transition:opacity .4s}
-.duo-dev[data-pose=folded] .duo-crease{opacity:0}
-.duo-sheen{position:absolute;inset:calc(var(--w)*.022);border-radius:calc(var(--w)*.065);overflow:hidden;pointer-events:none}
-.duo-sheen::after{content:"";position:absolute;left:-10%;right:-10%;height:45%;top:-50%;background:linear-gradient(180deg,transparent,rgba(160,255,226,.16),transparent)}
-.duo-dev.moving .duo-sheen::after{animation:duo-sheen .9s cubic-bezier(.4,0,.2,1)}
-.duo-dev.moving{animation:duo-settle .8s cubic-bezier(.3,1.4,.5,1)}
-@keyframes duo-sheen{to{top:110%}}
-@keyframes duo-settle{0%{transform:perspective(900px) rotateX(0)}40%{transform:perspective(900px) rotateX(9deg) scale(.97)}100%{transform:none}}
+.duo-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px 0;background:radial-gradient(60% 55% at 50% 50%,rgba(99,239,208,.13),transparent 70%)}
+/* Sideways iPhone Duo, drawn in CSS. Open: one wide screen across two halves joined by a hinge in the middle.
+   Folding: the right half swings over onto the left (3D), then the closed phone turns sideways and its
+   outer screen lights up. Opening plays the same steps backwards. */
+.duo-l{--W:clamp(300px,40vw,580px);--p:calc(var(--W)*.018);--r:calc(var(--W)*.05);position:relative;width:var(--W);aspect-ratio:951/669;perspective:calc(var(--W)*3)}
+.duo-spin{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:25% 50%;transition:transform .8s cubic-bezier(.65,0,.25,1)}
+.duo-half{position:absolute;top:0;bottom:0;width:50%}
+.duo-left{left:0;border-radius:var(--r) 0 0 var(--r);background:linear-gradient(160deg,#2a343c,#0e1317 45%,#1a2228);box-shadow:inset 0 0 0 1px #3a464f}
+.duo-right{left:50%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.55,0,.25,1)}
+.duo-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.duo-front{border-radius:0 var(--r) var(--r) 0;background:linear-gradient(160deg,#2a343c,#0e1317 45%,#1a2228);box-shadow:inset 0 0 0 1px #3a464f}
+.duo-back{transform:rotateY(180deg);border-radius:var(--r);background:linear-gradient(200deg,#2a343c,#0e1317 45%,#1a2228);box-shadow:inset 0 0 0 1px #3a464f,0 30px 60px -20px rgba(0,0,0,.8)}
+.duo-scr{position:absolute;top:var(--p);bottom:var(--p);background:#05080a url(img/duo-land-open.webp?v=duo3) no-repeat;background-size:calc(var(--W) - 2*var(--p)) 100%}
+.duo-left .duo-scr{left:var(--p);right:0;border-radius:calc(var(--r) - var(--p)) 0 0 calc(var(--r) - var(--p));background-position:0 0}
+.duo-front .duo-scr{left:0;right:var(--p);border-radius:0 calc(var(--r) - var(--p)) calc(var(--r) - var(--p)) 0;background-position:100% 0}
+.duo-front .duo-scr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent)}
+.duo-shade{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.75));opacity:0;pointer-events:none;transition:opacity .9s}
+.duo-outer{position:absolute;inset:var(--p);border-radius:calc(var(--r) - var(--p));overflow:hidden;background:#05080a}
+.duo-outer img{max-width:none;position:absolute;left:50%;top:50%;width:calc(var(--W)*.703 - 2*var(--p));height:calc(var(--W)*.5 - 2*var(--p));object-fit:cover;object-position:top;transform:translate(-50%,-50%) rotate(-90deg);opacity:0;transition:opacity .45s}
+/* folding: swing (0–.9s), then turn sideways (.85–1.65s), then the outer screen lights up */
+.duo-l[data-pose=folded] .duo-right{transform:rotateY(-180deg)}
+.duo-l[data-pose=folded] .duo-shade{opacity:1}
+.duo-l[data-pose=folded] .duo-spin{transform:translateX(25%) rotate(90deg) scale(1.25);transition-delay:.85s}
+.duo-l[data-pose=folded] .duo-outer img{opacity:1;transition-delay:1.55s}
+/* opening: screen off, turn back upright, then swing open */
+.duo-l[data-pose=open] .duo-right{transition-delay:.75s}
+.duo-l[data-pose=open] .duo-shade{transition-delay:.75s}
+.duo-l::after{content:"";position:absolute;left:8%;right:8%;bottom:-8%;height:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(6px);z-index:-1}
 .duo-cap{margin:0;font-size:13px;color:var(--mute)}
-@media(max-width:760px){.duo .row{grid-template-columns:minmax(0,1fr)}.duo-stage{min-height:calc(min(78vw,340px)*1.42 + 70px);padding:24px 0}.duo-dev{--w:min(78vw,340px)}.duo-dev[data-pose=folded]{--w:min(56vw,240px)}}
-@media(prefers-reduced-motion:reduce){.duo-dev,.duo-dev img,.duo-switch i{transition:none}.duo-dev.moving,.duo-dev.moving .duo-sheen::after{animation:none}}
+@media(max-width:760px){.duo .row{grid-template-columns:minmax(0,1fr)}.duo-l{--W:min(88vw,440px)}}
+@media(prefers-reduced-motion:reduce){}
