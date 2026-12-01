@@ -49,7 +49,8 @@ p{margin:0}
 .nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--dim);text-decoration:none;font-size:15px;border-radius:8px}
 .nav ul a:hover,.nav ul a[aria-current=page]{color:var(--ink);background:var(--panel2)}
 .nav .btn{min-height:40px;padding:0 16px;font-size:15px}
-@media(max-width:860px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+/* phones and iPhone Duo (folded 382 px, open 669 px): the links move to a swipeable row under the logo instead of disappearing */
+@media(max-width:860px){.nav .wrap{row-gap:2px;padding-top:10px;min-height:0}.nav .btn{margin-left:auto}.nav ul{order:3;flex-basis:100%;flex-wrap:nowrap;margin:0 -10px;padding:0 0 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav ul::-webkit-scrollbar{display:none}.nav ul a{min-height:36px;padding:0 10px;font-size:14px;white-space:nowrap}}
 
 /* hero */
 .hero{padding:clamp(48px,7vw,96px) 0 0;background:radial-gradient(1200px 520px at 50% 105%,rgba(64,227,181,.16),transparent 70%)}
