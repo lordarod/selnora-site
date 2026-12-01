@@ -24,7 +24,7 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
-<link rel="stylesheet" href="styles.css?v=duo1">
+<link rel="stylesheet" href="styles.css?v=duo2">
 <script>
 /* a refresh always starts at the top of the page; shared links to a section (#pricing) still open there */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -78,6 +78,35 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     <li><b>Banks, cards, brokerages</b><span>Connect with Plaid, or import</span></li>
     <li><b>English, Spanish, French</b><span>Every screen and menu</span></li>
   </ul></div>
+</section>
+
+<section class="band duo" id="duo" aria-labelledby="duo-title">
+  <div class="wrap row">
+    <div class="text">
+      <p class="duo-kicker"><span></span>Ready for iPhone Duo</p>
+      <h2 id="duo-title">One app. Folded or open.</h2>
+      <p>Folded, Selnora is the iPhone app you know. Open it, and the same screens spread out: your figures three across, health at a glance, nothing new to learn.</p>
+      <div class="duo-switch" role="group" aria-label="Show iPhone Duo">
+        <button type="button" data-pose="open" aria-pressed="true">Open</button>
+        <button type="button" data-pose="folded" aria-pressed="false">Folded</button>
+        <i aria-hidden="true"></i>
+      </div>
+      <ul>
+        <li>The same tabs and tab bar, folded or open</li>
+        <li>Held sideways, it keeps the iPhone design, just wider</li>
+        <li>Your data still stays on your devices</li>
+      </ul>
+    </div>
+    <div class="duo-stage">
+      <div class="duo-dev" id="duo-dev" data-pose="open">
+        <img class="duo-folded" src="img/duo-folded.webp?v=duo1" width="932" height="1356" alt="Selnora on iPhone Duo folded: net worth and cash available, Financial Health and the tab bar" loading="lazy">
+        <img class="duo-open" src="img/duo-open.webp?v=duo1" width="1338" height="1902" alt="Selnora on iPhone Duo open: all seven figures three across, Financial Health, Expenses and the tab bar" loading="lazy">
+        <i class="duo-crease" aria-hidden="true"></i>
+        <i class="duo-sheen" aria-hidden="true"></i>
+      </div>
+      <p class="duo-cap">Real Selnora screens with sample data.</p>
+    </div>
+  </div>
 </section>
 
 <section class="band" id="features">
@@ -235,6 +264,33 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   document.getElementById("prev").addEventListener("click", () => step(-1));
   document.getElementById("next").addEventListener("click", () => step(1));
   g.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } });
+}
+</script>
+<script>
+/* iPhone Duo section: the device opens and closes. It plays once when the section comes into view
+   (folded, then open) and then gently alternates; tapping Open / Folded takes over and stops that.
+   Reduce Motion: no auto-play, the change is instant. */
+{
+  const dev = document.getElementById("duo-dev"), sw = document.querySelector(".duo-switch");
+  if (dev && sw) {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer = 0, user = false;
+    const set = (pose) => {
+      if (dev.dataset.pose === pose) return;
+      dev.dataset.pose = pose; sw.dataset.pose = pose;
+      sw.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pose === pose)));
+      if (!still) { dev.classList.remove("moving"); void dev.offsetWidth; dev.classList.add("moving"); }
+    };
+    sw.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; user = true; clearInterval(timer); set(b.dataset.pose); });
+    if (!still && "IntersectionObserver" in window) {
+      set("folded");
+      new IntersectionObserver((es, o) => {
+        if (!es[0].isIntersecting) return; o.disconnect();
+        setTimeout(() => { if (!user) set("open"); }, 700);
+        timer = setInterval(() => { if (!user && !document.hidden) set(dev.dataset.pose === "open" ? "folded" : "open"); }, 5200);
+      }, { threshold: 0.45 }).observe(dev);
+    }
+  }
 }
 </script>
 </body>
