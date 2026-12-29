@@ -2,25 +2,26 @@
    IDEA    the app's own instrument panel at night, shown on the three devices it runs on
    PICTURE Mac, iPad and iPhone together, showing real Selnora screens with sample data
    COLOUR  near-black ground, mint #63EFD0 from the brand kit (gradient #A0FFE2 to #00BBAA) as the one accent, soft white ink
-   TYPE    Manrope 700 for headings, Inter for text
+   TYPE    Manrope for headings and text, Geist Mono for numbers
    LAYOUT  title across the top, devices beneath at full width; feature rows alternate text and screen; stacks below 760px */
 
-/* Fonts are served from this site (no Google Fonts request): Inter and Manrope, SIL Open Font License */
-@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
-@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+/* Fonts are served from this site (no Google Fonts request): Manrope, and Geist Mono for numbers. SIL Open Font License */
+@font-face{font-family:Manrope;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/manrope-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/geist-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Geist Mono";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/geist-mono-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Manrope;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/manrope-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/manrope-latin-700-normal.woff2) format("woff2")}
 
 :root{--maxw:1240px;--gut:max(5vw,18px);color-scheme:dark;--bg:#07090b;--panel:#0d1115;--panel2:#11161b;--line:#1d252c;--line2:#2a343c;--ink:#eef4f3;--dim:#b7c5c8;--mute:#7f8f94;--mint:#63efd0;--mint2:#00bbaa;--amber:#f5a524;--red:#f87171}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--mint)}
 a:hover{color:#a0ffe2}
 :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-h1,h2,h3{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(40px,6.4vw,76px)}
 h2{font-size:clamp(30px,3.6vw,46px)}
 h3{font-size:21px;line-height:1.25}
@@ -32,9 +33,10 @@ p{margin:0}
 .lede{font-size:clamp(17px,1.6vw,20px);color:var(--dim);max-width:60ch}
 .muted{color:var(--mute)}
 .small{font-size:14px}
+.num{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:.94em}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s}
+.btn{font-family:inherit;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s}
 .btn.primary{background:var(--mint);color:#04120d}
 .btn.primary:hover{background:#8ff6dc;color:#04120d}
 .btn.ghost{border-color:var(--line2);color:var(--ink)}
@@ -49,7 +51,7 @@ p{margin:0}
 .nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--dim);text-decoration:none;font-size:15px;border-radius:8px}
 .nav ul a:hover,.nav ul a[aria-current=page]{color:var(--ink);background:var(--panel2)}
 .nav .btn{min-height:40px;padding:0 16px;font-size:15px}
-/* phones and iPhone Duo (folded 382 px, open 669 px): the links move to a swipeable row under the logo instead of disappearing */
+/* phones and small windows: the links move to a swipeable row under the logo instead of disappearing */
 @media(max-width:860px){.nav .wrap{row-gap:2px;padding-top:10px;min-height:0}.nav .btn{margin-left:auto}.nav ul{order:3;flex-basis:100%;flex-wrap:nowrap;margin:0 -10px;padding:0 0 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav ul::-webkit-scrollbar{display:none}.nav ul a{min-height:36px;padding:0 10px;font-size:14px;white-space:nowrap}}
 
 /* hero */
@@ -79,7 +81,7 @@ p{margin:0}
 .strip .wrap{padding-inline:var(--gut)}
 .strip li{padding:22px 24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:2px}
 .strip li:first-child{border-left:0;padding-left:0}
-.strip b{font-family:Manrope,Inter,sans-serif;font-size:18px}
+.strip b{font-family:Manrope,sans-serif;font-size:18px}
 .strip span{color:var(--mute);font-size:14px}
 @media(max-width:860px){.strip ul{grid-template-columns:repeat(2,minmax(0,1fr))}.strip li:nth-child(3){border-left:0;padding-left:0}.strip li:nth-child(n+3){border-top:1px solid var(--line)}}
 
@@ -134,20 +136,11 @@ p{margin:0}
 .privacy{background:linear-gradient(180deg,#0a1412,#07090b);border-block:1px solid #143029}
 .privacy .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px);align-items:start}
 .privacy dl{margin:0;display:grid;gap:22px}
-.privacy dt{font-family:Manrope,Inter,sans-serif;font-weight:700;font-size:19px;margin-bottom:4px}
+.privacy dt{font-family:Manrope,sans-serif;font-weight:700;font-size:19px;margin-bottom:4px}
 .privacy dd{margin:0;color:var(--dim)}
 @media(max-width:860px){.privacy .cols{grid-template-columns:minmax(0,1fr)}}
 
-/* pricing */
-.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:36px}
-.card{border:1px solid var(--line2);border-radius:18px;padding:32px;background:var(--panel);display:flex;flex-direction:column;gap:14px}
-.card.main{border-color:var(--mint2);background:linear-gradient(180deg,#0e1a17,var(--panel))}
-.card .big{font-family:Manrope,Inter,sans-serif;font-weight:700;font-size:clamp(30px,3vw,40px);line-height:1.1}
-.card ul{margin:0;padding-left:20px;color:var(--dim);display:grid;gap:6px}
-@media(max-width:760px){.price{grid-template-columns:minmax(0,1fr)}}
-
 /* faq */
-/* questions span the same width as the two pricing cards above them */
 .faq{display:grid;gap:12px;margin-top:32px}
 .faq details{border:1px solid var(--line2);border-radius:14px;background:var(--panel)}
 .faq summary{cursor:pointer;list-style:none;padding:18px 54px 18px 22px;font-weight:600;font-size:17px;position:relative;min-height:44px}
@@ -188,7 +181,7 @@ footer .legal span:last-child{grid-column:3;white-space:nowrap}
 .doc ul{padding-left:22px;display:grid;gap:6px}
 .doc .meta{color:var(--mute);font-size:15px;margin-bottom:28px}
 .contact{border:1px solid var(--mint2);border-radius:18px;padding:28px;background:linear-gradient(180deg,#0e1a17,var(--panel));display:flex;flex-direction:column;gap:14px;margin:28px 0}
-.contact .addr{font-family:Manrope,Inter,sans-serif;font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--ink);overflow-wrap:anywhere}
+.contact .addr{font-family:Manrope,sans-serif;font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--ink);overflow-wrap:anywhere}
 .topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
 .topics div{border:1px solid var(--line2);border-radius:14px;padding:20px;background:var(--panel)}
 .topics h3{font-size:17px;margin-bottom:6px}
@@ -197,44 +190,3 @@ footer .legal span:last-child{grid-column:3;white-space:nowrap}
 
 @media(prefers-reduced-motion:no-preference){.devices .mac,.devices .ipad,.devices .iphone{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}.devices .ipad{animation-delay:.12s}.devices .iphone{animation-delay:.22s}}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-
-/* iPhone Duo section: a phone that opens into a wider screen. Device drawn in CSS (no product imagery); screens are real app captures. */
-.duo .row{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
-.duo-kicker{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mint)}
-.duo-kicker span{width:7px;height:7px;border-radius:9px;background:var(--mint);box-shadow:0 0 12px var(--mint)}
-.duo-switch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;width:max-content;padding:4px;border:1px solid var(--line2);border-radius:999px;background:var(--panel)}
-.duo-switch button{position:relative;z-index:1;min-height:40px;padding:0 20px;border:0;border-radius:999px;background:none;color:var(--dim);font:600 15px Inter,system-ui,sans-serif;cursor:pointer;transition:color .25s}
-.duo-switch button[aria-pressed=true]{color:#05211b}
-.duo-switch i{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(180deg,#a0ffe2,var(--mint));box-shadow:0 8px 24px -10px var(--mint);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
-.duo-switch[data-pose=folded] i{transform:translateX(100%)}
-.duo-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:30px 0;background:radial-gradient(60% 55% at 50% 50%,rgba(99,239,208,.13),transparent 70%)}
-/* Sideways iPhone Duo, drawn in CSS. Open: one wide screen across two halves joined by a hinge in the middle.
-   Folding: the right half swings over onto the left (3D), the closed phone glides to the centre
-   standing upright, and its outer screen lights up with the iPhone layout. Opening plays the same steps backwards. */
-.duo-l{--W:clamp(300px,40vw,580px);--p:calc(var(--W)*.018);--r:calc(var(--W)*.05);position:relative;width:var(--W);aspect-ratio:951/669;perspective:calc(var(--W)*3)}
-.duo-spin{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:25% 50%;transition:transform .8s cubic-bezier(.65,0,.25,1)}
-.duo-half{position:absolute;top:0;bottom:0;width:50%}
-.duo-left{left:0;border-radius:var(--r) 0 0 var(--r);background:linear-gradient(160deg,#2a343c,#0e1317 45%,#1a2228);box-shadow:inset 0 0 0 1px #3a464f}
-.duo-right{left:50%;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.55,0,.25,1)}
-.duo-face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.duo-front{border-radius:0 var(--r) var(--r) 0;background:linear-gradient(160deg,#2a343c,#0e1317 45%,#1a2228);box-shadow:inset 0 0 0 1px #3a464f}
-.duo-back{transform:rotateY(180deg);border-radius:var(--r);background:linear-gradient(200deg,#2a343c,#0e1317 45%,#1a2228);box-shadow:inset 0 0 0 1px #3a464f,0 30px 60px -20px rgba(0,0,0,.8)}
-.duo-scr{position:absolute;top:var(--p);bottom:var(--p);background:#05080a url(img/duo-land-open.webp?v=duo3) no-repeat;background-size:calc(var(--W) - 2*var(--p)) 100%}
-.duo-left .duo-scr{left:var(--p);right:0;border-radius:calc(var(--r) - var(--p)) 0 0 calc(var(--r) - var(--p));background-position:0 0}
-.duo-front .duo-scr{left:0;right:var(--p);border-radius:0 calc(var(--r) - var(--p)) calc(var(--r) - var(--p)) 0;background-position:100% 0}
-.duo-front .duo-scr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent)}
-.duo-shade{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,rgba(0,0,0,.1),rgba(0,0,0,.75));opacity:0;pointer-events:none;transition:opacity .9s}
-.duo-outer{position:absolute;inset:var(--p);border-radius:calc(var(--r) - var(--p));overflow:hidden;background:#05080a}
-.duo-outer img{max-width:none;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .45s}
-/* folding: swing (0–.9s), the closed phone glides to the centre standing upright (.85–1.5s), then the outer screen lights up */
-.duo-l[data-pose=folded] .duo-right{transform:rotateY(-180deg)}
-.duo-l[data-pose=folded] .duo-shade{opacity:1}
-.duo-l[data-pose=folded] .duo-spin{transform:translateX(25%);transition-delay:.85s}
-.duo-l[data-pose=folded] .duo-outer img{opacity:1;transition-delay:1.4s}
-/* opening: screen off, turn back upright, then swing open */
-.duo-l[data-pose=open] .duo-right{transition-delay:.75s}
-.duo-l[data-pose=open] .duo-shade{transition-delay:.75s}
-.duo-l::after{content:"";position:absolute;left:8%;right:8%;bottom:-8%;height:10%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.6),transparent);filter:blur(6px);z-index:-1}
-.duo-cap{margin:0;font-size:13px;color:var(--mute)}
-@media(max-width:760px){.duo .row{grid-template-columns:minmax(0,1fr)}.duo-l{--W:min(88vw,440px)}}
-@media(prefers-reduced-motion:reduce){}

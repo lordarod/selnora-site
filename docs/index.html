@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Selnora Finance — See your money clearly</title>
-<meta name="description" content="Selnora Finance: budgets, bank and card accounts, investments, debt and goals in one place, on Mac, iPad and iPhone. Your data stays on your devices.">
+<meta name="description" content="Selnora Finance: accounts, budgets, investments, debt and goals in one place, on Mac, iPad and iPhone. Syncs through your iCloud.">
 <meta name="theme-color" content="#07090b">
 <link rel="canonical" href="https://selnora.app/">
 <!-- link previews (Safari tab previews, iMessage, Slack, social): title + a picture of this page -->
@@ -12,21 +12,21 @@
 <meta property="og:site_name" content="Selnora Finance">
 <meta property="og:url" content="https://selnora.app/">
 <meta property="og:title" content="Selnora Finance — See your money clearly">
-<meta property="og:description" content="Budgets, accounts, investments, debt and goals on Mac, iPad and iPhone. Your data stays on your devices.">
-<meta property="og:image" content="https://selnora.app/img/og-image.png">
+<meta property="og:description" content="Accounts, budgets, investments, debt and goals on Mac, iPad and iPhone. Syncs through your iCloud.">
+<meta property="og:image" content="https://selnora.app/img/og-image.png?v=launch1">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="The Selnora Finance home page: See your money clearly, above the app's dashboard on a Mac.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Selnora Finance — See your money clearly">
-<meta name="twitter:image" content="https://selnora.app/img/og-image.png">
+<meta name="twitter:image" content="https://selnora.app/img/og-image.png?v=launch1">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
-<link rel="stylesheet" href="styles.css?v=duo4">
+<link rel="stylesheet" href="styles.css?v=launch1">
 <script>
-/* a refresh always starts at the top of the page; shared links to a section (#pricing) still open there */
+/* a refresh always starts at the top of the page; shared links to a section (#faq) still open there */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 (() => { const n = performance.getEntriesByType("navigation")[0];
   if (n && n.type === "reload") { if (location.hash) history.replaceState(null, "", location.pathname + location.search); addEventListener("load", () => scrollTo({ top: 0, behavior: "instant" })); scrollTo(0, 0); } })();
@@ -40,7 +40,6 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     <ul>
       <li><a href="#features">Features</a></li>
       <li><a href="#privacy">Privacy</a></li>
-      <li><a href="#pricing">Pricing</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="support.html">Support</a></li>
     </ul>
@@ -54,62 +53,30 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     <div class="head">
       <h1>See your money clearly.</h1>
       <div class="side">
-        <p class="lede">Budgets, bank and card accounts, investments, debt and goals in one calm place, on Mac, iPad and iPhone. Your data stays on your devices.</p>
+        <p class="lede">Accounts, budgets, investments, debt and goals in one calm place, on Mac, iPad and iPhone, in sync through your iCloud.</p>
         <div class="ctas">
           <a class="btn primary" href="#beta">Join the beta</a>
           <a class="btn ghost" href="#features">See what it does</a>
         </div>
-        <p class="small muted">Coming to the App Store. One purchase for Mac, iPad and iPhone.</p>
+        <p class="small muted">In beta testing. Coming to the App Store.</p>
       </div>
     </div>
     <div class="devices" aria-label="Selnora on Mac, iPad and iPhone">
       <div class="mac"><div class="screen"><img src="img/mac-dashboard.webp?v=ui82" width="1600" height="1000" alt="Selnora dashboard on a Mac: net worth, cash available, investments, savings rate, debt and budget status, with category rings below"></div><div class="base"></div></div>
       <div class="ipad"><img src="img/ipad-budget.webp?v=ui82" width="1400" height="978" alt="Selnora Budget Planner on an iPad"></div>
       <div class="iphone"><img src="img/iphone-dashboard.webp?v=ui82" width="640" height="1387" alt="Selnora dashboard on an iPhone"></div>
-      <p class="caption">Real Selnora screens with sample data.</p>
+      <p class="caption">Screens from an earlier test version, with sample data.</p>
     </div>
   </div>
 </section>
 
 <section class="strip" aria-label="Highlights">
   <div class="wrap"><ul>
-    <li><b>Mac, iPad, iPhone</b><span>One app, one purchase</span></li>
-    <li><b>On your devices</b><span>No Selnora account or servers</span></li>
-    <li><b>Banks, cards, brokerages</b><span>Connect with Plaid, or import</span></li>
-    <li><b>English, Spanish, French</b><span>Every screen and menu</span></li>
+    <li><b>Mac, iPad, iPhone</b><span>A native app on each</span></li>
+    <li><b>Sign in with Apple</b><span>Syncs through your iCloud</span></li>
+    <li><b>Type, import or scan</b><span>Add purchases your way</span></li>
+    <li><b>English, Spanish, French</b><span>Choose your language</span></li>
   </ul></div>
-</section>
-
-<section class="band duo" id="duo" aria-labelledby="duo-title">
-  <div class="wrap row">
-    <div class="text">
-      <p class="duo-kicker"><span></span>Ready for iPhone Duo</p>
-      <h2 id="duo-title">One app. Folded or open.</h2>
-      <p>Folded, Selnora is the iPhone app you know. Open it, and the same screens spread across the wide display, so you see more of every page at once. Nothing new to learn.</p>
-      <div class="duo-switch" role="group" aria-label="Show iPhone Duo">
-        <button type="button" data-pose="open" aria-pressed="true">Open</button>
-        <button type="button" data-pose="folded" aria-pressed="false">Folded</button>
-        <i aria-hidden="true"></i>
-      </div>
-      <ul>
-        <li>The same tabs and tab bar, folded or open</li>
-        <li>Folded, it's laid out for the outer screen; open, for the wide one</li>
-        <li>Your data still stays on your devices</li>
-      </ul>
-    </div>
-    <div class="duo-stage">
-      <div class="duo-l" id="duo-dev" data-pose="open" role="img" aria-label="Selnora on iPhone Duo held sideways. Open: the wide dashboard with the floating tab bar. Folded: the phone stands upright and its outer screen shows the iPhone dashboard.">
-        <div class="duo-spin">
-          <div class="duo-half duo-left"><div class="duo-scr"></div><i class="duo-shade"></i></div>
-          <div class="duo-half duo-right">
-            <div class="duo-face duo-front"><div class="duo-scr"></div></div>
-            <div class="duo-face duo-back"><div class="duo-outer"><img src="img/duo-port-folded.webp?v=duo4" width="932" height="1356" alt="" loading="lazy"></div></div>
-          </div>
-        </div>
-      </div>
-      <p class="duo-cap">Real Selnora screens with sample data.</p>
-    </div>
-  </div>
 </section>
 
 <section class="band" id="features">
@@ -119,7 +86,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         <h2>See your cash before it moves.</h2>
         <p>The cash flow timeline forecasts your checking and savings balance from paychecks, bills, renewals and loan payments, so a tight week never catches you off guard.</p>
         <ul>
-          <li>The next 30 days, 90 days or a full year</li>
+          <li>The next <span class="num">30</span> days, <span class="num">90</span> days or a full year</li>
           <li>Every upcoming deposit and bill, day by day</li>
           <li>Your low point, and a warning before you dip under your cash buffer</li>
         </ul>
@@ -146,11 +113,11 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         <p>Take a photo or drop in a PDF. Selnora reads the merchant, total and date on your device, suggests the category you used last time, and keeps the receipt with the transaction.</p>
         <ul>
           <li>Photos, HEIC and PDF invoices</li>
-          <li>Other currencies converted at today's rate</li>
-          <li>Optional AI read with your own key, only when you ask</li>
+          <li>Other currencies converted at daily exchange rates</li>
+          <li>You check the details before anything is saved</li>
         </ul>
       </div>
-      <div class="shot"><img src="img/receipt-upright.webp?v=ui82" width="1400" height="934" alt="Scan a receipt: a grocery receipt photo beside the form filled in with Harvest Lane Market, $22.42, November 24 and the Food category" loading="lazy"></div>
+      <div class="shot"><img src="img/receipt-form.webp?v=launch1" width="1400" height="640" alt="Scan a receipt: a grocery receipt photo beside the form filled in with Harvest Lane Market, $22.42, November 24 and the Food category" loading="lazy"></div>
     </div>
   </div>
 </section>
@@ -162,7 +129,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   </div>
   <div class="gallery" id="gallery" tabindex="0" aria-label="More Selnora screens">
     <figure><div class="shot"><img src="img/mac-debt.webp?v=ui82" width="1600" height="1000" alt="Debt page with payoff strategies and credit card statements" loading="lazy"></div><figcaption><b>Debt.</b> Avalanche or snowball payoff, interest cost and your debt-free date.</figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-investments.webp?v=ui82" width="1600" height="1000" alt="Investments page with holdings, allocation and activity" loading="lazy"></div><figcaption><b>Investments.</b> Holdings, allocation, gains and activity, including crypto.</figcaption></figure>
+    <figure><div class="shot"><img src="img/mac-investments.webp?v=ui82" width="1600" height="1000" alt="Investments page with holdings, allocation and activity" loading="lazy"></div><figcaption><b>Investments.</b> Holdings, allocation, gains and activity, with prices you enter.</figcaption></figure>
     <figure><div class="shot"><img src="img/mac-budget.webp?v=ui82" width="1600" height="1000" alt="Budget performance chart by category beside the situation report" loading="lazy"></div><figcaption><b>Budget performance.</b> Every category against its budget and the month's pace.</figcaption></figure>
     <figure><div class="shot"><img src="img/ipad-budget.webp?v=ui82" width="1400" height="978" alt="Budget Planner on iPad" loading="lazy"></div><figcaption><b>Budget Planner.</b> Templates for lean months, holidays and debt sprints.</figcaption></figure>
   </div>
@@ -172,12 +139,12 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   <div class="wrap">
     <h2 id="all-title">Everything in one place.</h2>
     <div class="grid">
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10V20M19 10v10M9 10v10M15 10v10M3 20h18M12 3l9 5H3z"/></svg><h3>Banks, cards and brokerages</h3><p>Connect through Plaid with your own free Plaid account: transactions, card APRs and minimums, holdings from Schwab, E*TRADE, Robinhood and more.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10V20M19 10v10M9 10v10M15 10v10M3 20h18M12 3l9 5H3z"/></svg><h3>Accounts and purchases</h3><p>Keep your accounts together. Add purchases by hand, import a statement, or set up an Apple Pay shortcut that logs them for you.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg><h3>Imports that just work</h3><p>Bank and card CSV files, broker activity exports, receipts and manual entry, with duplicates flagged and categories suggested.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><h3>Goals and savings</h3><p>Emergency fund, vacations, a house or your own goal types, with projections and a financial independence number.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg><h3>Reports and exports</h3><p>Period reports, category variance and branded PDF and Excel exports you can hand to an accountant.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><h3>An assistant, if you want one</h3><p>Ask questions about your money using your own Claude, OpenAI or Gemini key. Off until you turn it on, and you choose what it can see.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><h3>Made for real life</h3><p>Hide amounts with one tap, eight currencies at live rates, larger text when you want it, and a layout you arrange yourself.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg><h3>Reports and exports</h3><p>Period reports, category variance and PDF and Excel exports you can hand to an accountant.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10.3 21a2 2 0 0 0 3.4 0"/></svg><h3>Alerts you set</h3><p>Create custom alerts for the things you want to keep an eye on.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><h3>Made for real life</h3><p>Hide amounts with one tap, light and dark themes, daily exchange rates, and a layout you arrange yourself.</p></div>
     </div>
   </div>
 </section>
@@ -185,55 +152,28 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 <section class="band privacy" id="privacy">
   <div class="wrap cols">
     <div>
-      <h2>Your money, your devices.</h2>
-      <p class="lede" style="margin-top:16px">Selnora doesn't run servers that hold your finances. There's no Selnora account to create and nothing for us to sell.</p>
+      <h2>Your money, your say.</h2>
+      <p class="lede" style="margin-top:16px">No ads, no trackers, and nothing sold. You can delete your account and your data from inside the app.</p>
     </div>
     <dl>
-      <div><dt>Stored on your devices</dt><dd>Your accounts, transactions, budgets and receipts are kept on your Mac, iPad and iPhone and encrypted at rest.</dd></div>
-      <div><dt>Connections you control</dt><dd>Bank sync and the assistant only run if you connect them, with your own Plaid and AI accounts. Each one says exactly what it sends.</dd></div>
-      <div><dt>No ads, no tracking</dt><dd>No advertising, no analytics trackers, and no selling or sharing of your data.</dd></div>
+      <div><dt>Sign in with Apple</dt><dd>No new password to remember. You can choose to hide your email address.</dd></div>
+      <div><dt>Synced through your iCloud</dt><dd>Your data follows you across your Mac, iPad and iPhone through your own iCloud.</dd></div>
+      <div><dt>Yours to delete</dt><dd>Delete your account and data in Settings, or erase everything and start over. The <a href="privacy.html">privacy policy</a> explains both.</dd></div>
     </dl>
   </div>
 </section>
 
-<section class="band" id="pricing">
-  <div class="wrap">
-    <h2>One price. Every Apple device you own.</h2>
-    <div class="price">
-      <div class="card main">
-        <span class="muted">Selnora Finance</span>
-        <div class="big">Price announced at launch</div>
-        <p class="muted">Pricing will be announced when Selnora launches on the App Store. Beta testers hear first.</p>
-        <ul>
-          <li>Mac, iPad and iPhone with one purchase</li>
-          <li>Every feature included</li>
-          <li>Updates through the App Store</li>
-        </ul>
-        <a class="btn primary" href="#beta" style="align-self:flex-start">Join the beta</a>
-      </div>
-      <div class="card">
-        <span class="muted">Optional services you connect</span>
-        <div class="big">Your accounts</div>
-        <p class="muted">If you choose them, these are billed by their providers, directly to you.</p>
-        <ul>
-          <li>Plaid bank sync: free Trial plan for up to 10 logins, then Plaid's own pricing</li>
-          <li>AI assistant: your Claude, OpenAI or Gemini usage</li>
-          <li>Everything else works without them</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band" id="faq" style="padding-top:0">
+<section class="band" id="faq">
   <div class="wrap">
     <h2>Questions</h2>
     <div class="faq">
-      <details><summary>Which devices does Selnora run on?</summary><p>Mac, iPad and iPhone. One App Store purchase covers all three.</p></details>
-      <details><summary>Where is my data stored?</summary><p>On your own devices, encrypted at rest. Selnora has no servers holding your finances and no account for you to create.</p></details>
-      <details><summary>Do I have to connect my bank?</summary><p>No. You can import CSV files from your bank or card, scan receipts and add transactions by hand. Bank sync through Plaid is optional.</p></details>
-      <details><summary>Why do I use my own Plaid account?</summary><p>So your bank connections belong to you, not to us, and nothing passes through a Selnora server. Plaid's Trial plan is free for up to 10 bank logins, and the app walks you through setup.</p></details>
-      <details><summary>Is the AI assistant required?</summary><p>No. It's off until you add your own key, and you choose what it may see. Everything else in Selnora works without it.</p></details>
+      <details><summary>Which devices does Selnora run on?</summary><p>Mac, iPad and iPhone.</p></details>
+      <details><summary>Can I get it now?</summary><p>Not yet. Selnora is in beta testing and isn't on the App Store. Email us below to ask about the beta.</p></details>
+      <details><summary>How much will it cost?</summary><p>We haven't set a price yet. We'll announce it before launch.</p></details>
+      <details><summary>Do I need an account?</summary><p>You sign in with your Apple Account, so there's no new password. Explore Demo lets you look around with sample data.</p></details>
+      <details><summary>Where is my data stored?</summary><p>It's on your devices and syncs through your own iCloud. The <a href="privacy.html">privacy policy</a> has the details, including how to delete it.</p></details>
+      <details><summary>Does Selnora connect to my bank?</summary><p>No. You add transactions by hand, import a statement, scan a receipt, or set up an Apple Pay shortcut.</p></details>
+      <details><summary>Are investment prices updated for me?</summary><p>No. You enter prices yourself, and Selnora works out your gains and allocation from them.</p></details>
       <details><summary>Is Selnora financial advice?</summary><p>No. Selnora is a planning tool. It isn't a bank, broker or adviser, and nothing in it is financial advice.</p></details>
     </div>
   </div>
@@ -254,8 +194,8 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 <footer>
   <div class="wrap">
     <div><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="171" height="38"><p>See your money clearly.</p><p class="origin">Forged in the Golden State.</p></div>
-    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-    <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="mailto:launch@selnora.app">launch@selnora.app</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="mailto:support@selnora.app">support@selnora.app</a></li></ul></div>
     <div class="legal"><span>© 2026 Selnora Finance. All rights reserved.</span><span>A planning tool, not financial advice.</span></div>
   </div>
 </footer>
@@ -267,33 +207,6 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   document.getElementById("prev").addEventListener("click", () => step(-1));
   document.getElementById("next").addEventListener("click", () => step(1));
   g.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } });
-}
-</script>
-<script>
-/* iPhone Duo section: the device opens and closes. It plays once when the section comes into view
-   (folded, then open) and then gently alternates; tapping Open / Folded takes over and stops that.
-   Reduce Motion: no auto-play, the change is instant. */
-{
-  const dev = document.getElementById("duo-dev"), sw = document.querySelector(".duo-switch");
-  if (dev && sw) {
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let timer = 0, user = false;
-    const set = (pose) => {
-      if (dev.dataset.pose === pose) return;
-      dev.dataset.pose = pose; sw.dataset.pose = pose;
-      sw.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.pose === pose)));
-      if (!still) { dev.classList.remove("moving"); void dev.offsetWidth; dev.classList.add("moving"); }
-    };
-    sw.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; user = true; clearInterval(timer); set(b.dataset.pose); });
-    if (!still && "IntersectionObserver" in window) {
-      set("folded");
-      new IntersectionObserver((es, o) => {
-        if (!es[0].isIntersecting) return; o.disconnect();
-        setTimeout(() => { if (!user) set("open"); }, 700);
-        timer = setInterval(() => { if (!user && !document.hidden) set(dev.dataset.pose === "open" ? "folded" : "open"); }, 5200);
-      }, { threshold: 0.45 }).observe(dev);
-    }
-  }
 }
 </script>
 </body>

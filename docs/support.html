@@ -10,16 +10,16 @@
 <meta property="og:site_name" content="Selnora Finance">
 <meta property="og:url" content="https://selnora.app/support.html">
 <meta property="og:title" content="Support · Selnora">
-<meta property="og:image" content="https://selnora.app/img/og-image.png">
+<meta property="og:image" content="https://selnora.app/img/og-image.png?v=launch1">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
-<link rel="stylesheet" href="styles.css?v=duo4">
+<link rel="stylesheet" href="styles.css?v=launch1">
 <script>
-/* a refresh always starts at the top of the page; shared links to a section (#pricing) still open there */
+/* a refresh always starts at the top of the page; shared links to a section (#faq) still open there */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 (() => { const n = performance.getEntriesByType("navigation")[0];
   if (n && n.type === "reload") { if (location.hash) history.replaceState(null, "", location.pathname + location.search); addEventListener("load", () => scrollTo({ top: 0, behavior: "instant" })); scrollTo(0, 0); } })();
@@ -32,7 +32,6 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     <ul>
       <li><a href="./#features">Features</a></li>
       <li><a href="./#privacy">Privacy</a></li>
-      <li><a href="./#pricing">Pricing</a></li>
       <li><a href="./#faq">FAQ</a></li>
       <li><a href="support.html" aria-current="page">Support</a></li>
     </ul>
@@ -58,26 +57,33 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 <li>Your device (Mac, iPad or iPhone) and the app version from Settings → Support</li>
 <li>A screenshot helps. Tap the eye button first to hide your amounts.</li>
 </ul>
-<p>Please never send passwords, bank sign-ins, account numbers, Plaid secrets or AI keys. We will never ask for them.</p>
+<p>Please never send passwords, bank sign-ins, or account numbers. We will never ask for them.</p>
 
 <h2>Common topics</h2>
 <div class="topics">
-  <div><h3>Connecting a bank or card</h3><p>Settings → Banking Connectors has a step-by-step guide to creating your free Plaid account and connecting banks, cards and brokerages.</p></div>
-  <div><h3>Importing transactions</h3><p>Settings → Transactions CSV imports files from your bank or card. Duplicates are flagged and categories suggested.</p></div>
-  <div><h3>Scanning receipts</h3><p>Transactions → Scan receipt. For faded receipts, Improve with AI can help if you've connected a provider.</p></div>
-  <div><h3>The AI assistant</h3><p>Settings → AI Assistant connects your own Claude, OpenAI or Gemini key and sets what it may see.</p></div>
-  <div><h3>Backups and a new device</h3><p>Settings → Your Data exports a backup file you can import on another device.</p></div>
+  <div><h3>Adding purchases</h3><p>Add them by hand, import a statement, scan a receipt, or set up an Apple Pay shortcut. Selnora doesn't connect to your bank.</p></div>
+  <div><h3>Importing statements</h3><p>Settings → Transactions CSV imports files from your bank or card. Duplicates are flagged and categories suggested.</p></div>
+  <div><h3>Scanning receipts</h3><p>Transactions → Scan receipt reads a photo or PDF on your device. Check the details before you save.</p></div>
+  <div><h3>Exporting</h3><p>Reports exports PDF and Excel files. The Transactions list exports CSV.</p></div>
+  <div><h3>Investment prices</h3><p>You enter prices by hand. Update a holding's price to refresh its value and gains.</p></div>
+  <div><h3>Syncing your devices</h3><p>Sign in with the same Apple Account on each device and stay online. Your data syncs through iCloud.</p></div>
+  <div><h3>Backups</h3><p>Settings → Your Data exports a backup file. Save one before you erase anything.</p></div>
   <div><h3>Security concerns</h3><p>Found a security issue? Email us with "Security" in the subject. Please don't share it publicly until we've replied.</p></div>
 </div>
 
+<h2 id="delete">Delete your account or start over</h2>
+<p><b>Delete your account.</b> Go to Settings → Your Account → Delete account… → Delete account and data. This removes your Selnora data from our server, your device and your iCloud, then signs you out.</p>
+<p><b>Start over.</b> Go to Settings → Your Data → Erase all data…, type ERASE, then choose Erase everything. This removes the same data and resets that device's settings. The app offers you a backup first.</p>
+<p>You need to be signed in and online for either one, and neither can be undone. Your other devices clear once they connect to iCloud. Backup and CSV files you saved stay where you put them, and an Apple Pay automation stays in the Shortcuts app until you delete it there.</p>
+
 <h2>Privacy</h2>
-<p>Your financial data stays on your devices, so support can't see it. Read the <a href="privacy.html">privacy policy</a> for details.</p>
+<p>To see what Selnora stores and where, read the <a href="privacy.html">privacy policy</a> for details.</p>
 </article></main>
 <footer>
   <div class="wrap">
     <div><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="171" height="38"><p>See your money clearly.</p><p class="origin">Forged in the Golden State.</p></div>
-    <div><h4>Product</h4><ul><li><a href="./#features">Features</a></li><li><a href="./#privacy">Privacy</a></li><li><a href="./#pricing">Pricing</a></li><li><a href="./#faq">FAQ</a></li></ul></div>
-    <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="mailto:launch@selnora.app">launch@selnora.app</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="./#features">Features</a></li><li><a href="./#privacy">Privacy</a></li><li><a href="./#faq">FAQ</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="mailto:support@selnora.app">support@selnora.app</a></li></ul></div>
     <div class="legal"><span>© 2026 Selnora Finance. All rights reserved.</span><span>A planning tool, not financial advice.</span></div>
   </div>
 </footer>
