@@ -152,6 +152,13 @@ p{margin:0}
 /* closing + footer */
 .closing{text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px}
 .closing .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.waitlist{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%;max-width:560px}
+.waitlist .field{flex:1 1 280px;text-align:left}
+.waitlist label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.waitlist input{width:100%;min-height:48px;padding:0 16px;border-radius:12px;border:1px solid #5d6d74;background:var(--bg);color:var(--ink);font:inherit}
+.waitlist input::placeholder{color:var(--mute);opacity:1}
+.waitlist .btn{align-self:flex-end;justify-content:center;cursor:pointer}
+@media(max-width:560px){.waitlist .btn{width:100%}}
 footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--mute);font-size:14px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
 footer img{height:38px;width:auto;margin-bottom:12px}

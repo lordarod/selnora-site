@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your email · Selnora</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Confirm your email address to join the Selnora waiting list.">
+<meta name="theme-color" content="#07090b">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
+<link rel="stylesheet" href="styles.css?v=wait1">
+<script>
+/* a refresh always starts at the top of the page; shared links to a section (#faq) still open there */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+(() => { const n = performance.getEntriesByType("navigation")[0];
+  if (n && n.type === "reload") { if (location.hash) history.replaceState(null, "", location.pathname + location.search); addEventListener("load", () => scrollTo({ top: 0, behavior: "instant" })); scrollTo(0, 0); } })();
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Selnora Finance home"><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="162" height="36"></a>
+    <ul>
+      <li><a href="./#features">Features</a></li>
+      <li><a href="./#privacy">Privacy</a></li>
+      <li><a href="./#faq">FAQ</a></li>
+      <li><a href="support.html">Support</a></li>
+    </ul>
+    <a class="btn primary" href="./#waitlist">Join the list</a>
+  </div>
+</header>
+<main class="wrap"><article class="doc">
+<h1>Check your email.</h1>
+<p class="meta">One more step to join the waiting list.</p>
+<p>We've sent you an email from launch@selnora.app. Open it and select <b>Confirm my email</b> to join the list.</p>
+<p>Can't find it? It may take a few minutes. Check your spam or junk folder too, or email <a href="mailto:launch@selnora.app?subject=Selnora%20waiting%20list">launch@selnora.app</a>.</p>
+<p><a class="btn primary" href="./">Back to Selnora Finance</a></p>
+</article></main>
+<footer>
+  <div class="wrap">
+    <div><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="171" height="38"><p>See your money clearly.</p><p class="origin">Forged in the Golden State.</p></div>
+    <div><h4>Product</h4><ul><li><a href="./#features">Features</a></li><li><a href="./#privacy">Privacy</a></li><li><a href="./#faq">FAQ</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="mailto:support@selnora.app">support@selnora.app</a></li></ul></div>
+    <div class="legal"><span>© 2026 Selnora Finance. All rights reserved.</span><span>A planning tool, not financial advice.</span></div>
+  </div>
+</footer>
+</body>
+</html>
