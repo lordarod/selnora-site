@@ -24,7 +24,7 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
-<link rel="stylesheet" href="styles.css?v=launch1">
+<link rel="stylesheet" href="styles.css?v=wait1">
 <script>
 /* a refresh always starts at the top of the page; shared links to a section (#faq) still open there */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -43,7 +43,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       <li><a href="#faq">FAQ</a></li>
       <li><a href="support.html">Support</a></li>
     </ul>
-    <a class="btn primary" href="#beta">Join the beta</a>
+    <a class="btn primary" href="#waitlist">Join the list</a>
   </div>
 </header>
 
@@ -55,7 +55,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       <div class="side">
         <p class="lede">Accounts, budgets, investments, debt and goals in one calm place, on Mac, iPad and iPhone, in sync through your iCloud.</p>
         <div class="ctas">
-          <a class="btn primary" href="#beta">Join the beta</a>
+          <a class="btn primary" href="#waitlist">Join the waiting list</a>
           <a class="btn ghost" href="#features">See what it does</a>
         </div>
         <p class="small muted">In beta testing. Coming to the App Store.</p>
@@ -168,7 +168,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     <h2>Questions</h2>
     <div class="faq">
       <details><summary>Which devices does Selnora run on?</summary><p>Mac, iPad and iPhone.</p></details>
-      <details><summary>Can I get it now?</summary><p>Not yet. Selnora is in beta testing and isn't on the App Store. Email us below to ask about the beta.</p></details>
+      <details><summary>Can I get it now?</summary><p>Not yet. Selnora is in beta testing and isn't on the App Store. Join the waiting list below and we'll email you the release date.</p></details>
       <details><summary>How much will it cost?</summary><p>We haven't set a price yet. We'll announce it before launch.</p></details>
       <details><summary>Do I need an account?</summary><p>You sign in with your Apple Account, so there's no new password. Explore Demo lets you look around with sample data.</p></details>
       <details><summary>Where is my data stored?</summary><p>Your financial records are on your devices and in your own iCloud. We can't read them there, and our database doesn't store them. The <a href="privacy.html">privacy policy</a> has the details, including how to delete it.</p></details>
@@ -179,14 +179,17 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   </div>
 </section>
 
-<section class="band privacy" id="beta">
+<section class="band privacy" id="waitlist">
   <div class="wrap closing">
-    <h2>Be first to try Selnora.</h2>
-    <p class="lede">Email us to join the beta on Mac, iPad and iPhone. We'll send a TestFlight invitation when the next build is ready.</p>
-    <div class="ctas">
-      <a class="btn primary" href="mailto:launch@selnora.app?subject=Selnora%20beta">Email launch@selnora.app</a>
-      <a class="btn ghost" href="support.html">Support</a>
-    </div>
+    <h2>Know the day it launches.</h2>
+    <p class="lede">Join the waiting list and we'll email you when Selnora has a release date and when it arrives on the App Store.</p>
+    <!-- plain form, no Kit script: nothing is sent to Kit until someone submits it -->
+    <form class="waitlist" action="KIT_FORM_URL" method="post">
+      <div class="field"><label for="wl-email">Email address</label><input id="wl-email" name="email_address" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+      <button class="btn primary" type="submit">Join the waiting list</button>
+    </form>
+    <p class="small muted">We'll ask you to confirm by email. Unsubscribe any time. <a href="privacy.html#waitlist">How we use your email</a></p>
+    <p class="small muted">Want to help test it first? Email <a href="mailto:launch@selnora.app?subject=Selnora%20beta">launch@selnora.app</a> about the beta.</p>
   </div>
 </section>
 </main>
