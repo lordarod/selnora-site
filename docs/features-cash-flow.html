@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cash flow and bills in Selnora</title>
-<meta name="description" content="Forecast your balance from paychecks, bills and planned spending in Selnora Finance.">
+<title>Cash flow in Selnora</title>
+<meta name="description" content="Selnora Finance forecasts your balance from paychecks, bills and planned spending, and marks your lowest day.">
 <meta name="theme-color" content="#07090b">
 <link rel="canonical" href="https://selnora.app/features-cash-flow.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Selnora Finance">
 <meta property="og:url" content="https://selnora.app/features-cash-flow.html">
-<meta property="og:title" content="Cash flow and bills in Selnora">
-<meta property="og:description" content="Forecast your balance from paychecks, bills and planned spending in Selnora Finance.">
+<meta property="og:title" content="Cash flow in Selnora">
+<meta property="og:description" content="Selnora Finance forecasts your balance from paychecks, bills and planned spending, and marks your lowest day.">
 <meta property="og:image" content="https://selnora.app/img/og-image.png?v=b14">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,9 +19,9 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
-<link rel="stylesheet" href="styles.css?v=b18">
-<link rel="stylesheet" href="features.css?v=b18">
-<script src="features.js?v=b18" defer></script>
+<link rel="stylesheet" href="styles.css?v=b19">
+<link rel="stylesheet" href="features.css?v=b19">
+<script src="features.js?v=b19" defer></script>
 <script>
 /* a refresh starts at the top of the page; going back returns to where you were */
 (() => { const n = performance.getEntriesByType("navigation")[0];
@@ -43,24 +43,14 @@
 </header>
 
 <main>
-<div class="wrap crumbs"><a href="features.html">Features</a><span aria-hidden="true">/</span>Cash flow &amp; bills</div>
-<section class="lead"><div class="wrap">
-  <a class="in" href="features.html#everyday">Everyday money</a>
-  <h1>See the tight week coming.</h1>
-  <p class="lede">Paychecks, bills, renewals and loan payments on one timeline, so you know your low point before you reach it.</p>
-  <a class="btn primary" href="./#waitlist">Join the waiting list</a>
-</div></section>
-<section class="wrap big"><figure class="stage"><div class="tablet" style="view-transition-name:device"><div class="glass"><img class=on data-name="cashflow" src="img/screen-cashflow.webp?v=b18" width="1800" height="1350" alt="Money Flow diagram above the cash flow timeline and its upcoming items"><img data-name="networth" src="img/screen-networth.webp?v=b18" width="1800" height="1350" alt="Cash flow timeline above net worth over the past year" loading=lazy></div></div><figcaption>Real Selnora Finance screen · Sample data</figcaption></figure>
-  <div class="looks" role="group" aria-label="Look closer at the screen"><button type="button" aria-pressed="true" data-show="cashflow" data-z="" data-t="Where this month’s money went, above where your balance is heading.">The whole screen</button><button type="button" aria-pressed="false" data-show="cashflow" data-z="70,28,1.7" data-t="Follow your income as it splits into spending, investing and debt.">Money Flow</button><button type="button" aria-pressed="false" data-show="networth" data-z="35,27,1.4" data-t="Your balance day by day, with your cash buffer marked.">The forecast</button><button type="button" aria-pressed="false" data-show="networth" data-z="86,26,2.3" data-t="The next deposits and bills, in order.">Coming up</button></div><p class="told" aria-live="polite">Where this month’s money went, above where your balance is heading.</p>
-</section>
-<section class="band"><div class="wrap life"><div><h2>Same bills. Better timing.</h2><p>Rent, utilities and a $600 insurance bill all land before payday. You have enough money for the month, just not that week.</p><p class=try>Move the insurance bill and see what happens to your low point.</p></div><div class="board" data-tool="flow"><div class="big-n">Lowest balance<output aria-live="polite">$130 on day 14</output><span class="say">Below your $300 buffer. Try a later date.</span></div><svg class="flow" viewBox="0 0 600 214" role="img" aria-label="Balance over 30 days"><path class="under"/><path class="line"/><path class="buf" d="M8 175H590"/><circle class="dot" r="6"/><text x="8" y="210">Day 1</text><text x="548" y="210">Day 30</text></svg><label class="slide"><span class="row2">Insurance bill due<output>Day 12</output></span><input type="range" min="3" max="28" value="12"></label><small>Illustration with made-up numbers.</small></div></div></section>
+<nav class="topicbar" aria-label="Topics"><div class="wrap"><ul><li><a href="features-accounts.html">Net worth</a></li><li><a href="features-budgets.html">Budgets</a></li><li><a href="features-cash-flow.html" aria-current=page>Cash flow</a></li><li><a href="features-reports.html">Reports</a></li><li><a href="features-investments.html">Investments</a></li><li><a href="features-debt.html">Debt</a></li><li><a href="features-goals.html">Goals</a></li><li><a href="features-import.html">Importing</a></li><li><a href="features-currencies.html">Currencies</a></li><li><a href="features-backups.html">Backups</a></li><li><a href="features-assistant.html">Assistant</a></li></ul></div></nav>
+<section class="wrap open"><div class="pitch"><h1>Every month has a low point. Find yours.</h1><p class="lede">Selnora lines up your paychecks, bills, renewals and loan payments, then draws your balance through all of them.</p><a class="btn primary" href="./#waitlist">Join the waiting list</a></div><div class="board" data-tool="flow"><div class="ask"><h2>Same bills. Better timing.</h2><p>Rent, utilities and a $600 insurance bill all land before payday. Move the insurance bill and watch the low point.</p></div><div class="big-n">Lowest balance<output aria-live="polite">$130 on day 14</output><span class="say">Below your $300 buffer. Try a later date.</span></div><svg class="flow" viewBox="0 0 600 214" role="img" aria-label="Balance over 30 days"><path class="under"/><path class="line"/><path class="buf" d="M8 175H590"/><circle class="dot" r="6"/><text x="8" y="210">Day 1</text><text x="548" y="210">Day 30</text></svg><label class="slide"><span class="row2">Insurance bill due<output>Day 12</output></span><input type="range" min="3" max="28" value="12"></label><small>Illustration with made-up numbers.</small></div></section>
+<section class="wrap room"><div class="rule"><h2>On your iPad</h2><p>This month’s money, and the next 90 days.</p></div>
+<div class="big"><figure class="stage"><div class="tablet" style="view-transition-name:device"><div class="glass"><img class=on data-name="cashflow" src="img/screen-cashflow.webp?v=b18" width="1800" height="1350" alt="Money Flow diagram above the cash flow timeline and its upcoming items"><img data-name="networth" src="img/screen-networth.webp?v=b18" width="1800" height="1350" alt="Cash flow timeline above net worth over the past year" loading=lazy></div></div></figure>
+<div class="looks n4" role="group" aria-label="Look closer at the screen"><button type="button" aria-pressed="true" data-show="cashflow" data-z=""><b>The whole screen</b><span>Where the money went, above where the balance is going.</span></button><button type="button" aria-pressed="false" data-show="cashflow" data-z="70,28,1.7"><b>Money Flow</b><span>Income fans out into housing, investing, debt and the rest.</span></button><button type="button" aria-pressed="false" data-show="networth" data-z="35,27,1.4"><b>The forecast</b><span>Your balance day by day, with your cash buffer as a dashed line.</span></button><button type="button" aria-pressed="false" data-show="networth" data-z="86,26,2.3"><b>On deck</b><span>The next deposits and bills, with dates.</span></button></div><p class="src">Taken in Explore Demo, with a made-up household.</p></div></section>
 
-<section class="band"><div class="wrap cando"><h2>What you can do.</h2><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Look 30 days, 90 days or a year ahead</b>The forecast uses your recurring items and planned spending.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Set a cash buffer</b>Selnora warns you before your balance dips under it.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Track what repeats</b>Income, bills, renewals and debt payments.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Plan the one-offs</b>Add a trip or a big purchase and see its effect.</div></li></ul></div></section>
-<section class="band" style="padding-top:0"><div class="wrap cando"><h2>Common questions</h2><div class="faq"><details><summary>Does the forecast include everyday card spending?</summary><p>No. It uses recurring items and the spending you’ve planned, so add anything big you know is coming.</p></details><details><summary>Will Selnora pay my bills?</summary><p>No. It shows what’s due and when. You pay them the way you do now.</p></details></div></div></section>
-<section class="band next" style="padding-top:0"><div class="wrap"><h2>Keep exploring</h2>
-  <a class="onward" href="features-budgets.html"><div class="txt"><h3>Budgets</h3><p>Decide what each category gets.</p><span>Open this topic →</span></div><div class="slab"><div class="tablet"><div class="glass"><img class=on data-name="budget" src="img/screen-budget.webp?v=b18" width="1800" height="1350" alt="" loading=lazy></div></div></div></a>
-  <div class="others"><a href="features-accounts.html">Accounts &amp; net worth</a><a href="features-reports.html">Reports &amp; insights</a><a href="features-investments.html">Investments</a><a href="features-debt.html">Debt payoff</a><a href="features-goals.html">Goals &amp; savings</a><a href="features-import.html">Bring your data in</a><a href="features-currencies.html">Currencies &amp; languages</a><a href="features-backups.html">Backups &amp; privacy</a><a href="features-assistant.html">AI Assistant</a></div>
-</div></section>
+<section class="wrap room split"><div><div class="rule"><h2>Selnora’s job</h2><p>Doing the arithmetic between paydays.</p></div><dl><div><dt>Forecasts three distances</dt><dd>30 days, 90 days or a full year.</dd></div><div><dt>Guards a buffer</dt><dd>Set a minimum, and Selnora warns you before you’d dip under it.</dd></div><div><dt>Repeats what repeats</dt><dd>Paychecks, bills, renewals and loan payments carry forward.</dd></div><div><dt>Makes room for one-offs</dt><dd>Add a trip or a new roof and see the dent it leaves.</dd></div></dl></div><div class="yours"><div class="rule"><h2>Your call</h2><p></p></div><ul><li>Everyday card spending. The forecast only knows about recurring items and what you’ve planned.</li><li>Paying the bills. Selnora shows what’s due and when. It never moves money.</li></ul></div></section>
+<nav class="wrap pager" aria-label="More of the tour"><a href="features-budgets.html" rel="prev"><span>Back</span><b>Budgets</b></a><a class="mid" href="features.html">The whole tour</a><a href="features-reports.html" rel="next"><span>Next</span><b>Reports</b></a></nav>
 </main>
 
 <footer>

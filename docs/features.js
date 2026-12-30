@@ -10,47 +10,27 @@
     const on = i.dataset.name === name; i.classList.toggle("on", on); if (on) zoom(i, z);
   });
 
-  /* features page: the iPad follows the topic you point at, tap or tab to */
-  $$(".group").forEach((g) => {
-    const stage = g.querySelector(".stage"), cap = stage.querySelector("figcaption"), topics = $$(".topic", g);
-    const pick = (t) => { topics.forEach((o) => o.classList.toggle("on", o === t)); show(stage, t.dataset.show, t.dataset.z); cap.textContent = t.dataset.cap; };
-    topics.forEach((t) => { t.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") pick(t); }); t.addEventListener("focus", () => pick(t)); t.addEventListener("click", () => pick(t)); });
-  });
-  /* the iPad you were looking at grows into the one on the next page, and back again */
+  /* the close-up you open grows into the iPad on the next page, and back again */
   const carry = (url) => {
     if (!url) return; const file = new URL(url).pathname.split("/").pop();
-    const t = $$(".topic[href]").find((a) => a.getAttribute("href") === file); if (!t) return;
-    t.focus({ preventScroll: true }); t.closest(".group").querySelector(".tablet").style.viewTransitionName = "device";
+    const t = $$(".tile").find((a) => a.getAttribute("href") === file); if (t) t.querySelector(".crop").style.viewTransitionName = "device";
   };
-  if (document.querySelector(".group")) {
+  if (document.querySelector(".tile")) {
     addEventListener("pageswap", (e) => { if (e.viewTransition) carry(e.activation?.entry?.url); });
-    addEventListener("pagereveal", (e) => { $$(".tablet").forEach((t) => { t.style.viewTransitionName = ""; }); if (e.viewTransition) carry(window.navigation?.activation?.from?.url); });
+    addEventListener("pagereveal", (e) => { $$(".crop").forEach((t) => { t.style.viewTransitionName = ""; }); if (e.viewTransition) carry(window.navigation?.activation?.from?.url); });
   }
+  /* keep the current topic in view when the bar has to scroll */
+  const here = document.querySelector(".topicbar [aria-current]");
+  if (here) { const u = here.closest("ul"); u.scrollLeft = here.offsetLeft - (u.clientWidth - here.offsetWidth) / 2; }
 
   /* topic page: look closer at one part of the screen */
   $$(".looks").forEach((l) => {
-    const stage = document.querySelector(".big .stage, .big.stage"), told = document.querySelector(".told"), b = $$("button", l);
+    const stage = document.querySelector(".big .stage"), b = $$("button", l);
     show(stage, b[0].dataset.show, b[0].dataset.z);
-    b.forEach((o) => o.addEventListener("click", () => { b.forEach((k) => k.setAttribute("aria-pressed", k === o)); show(stage, o.dataset.show, o.dataset.z); told.textContent = o.dataset.t; o.scrollIntoView({ block: "nearest", inline: "center", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" }); }));
+    b.forEach((o) => o.addEventListener("click", () => { b.forEach((k) => k.setAttribute("aria-pressed", k === o)); show(stage, o.dataset.show, o.dataset.z); }));
   });
 
   const usd = (n) => (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US");
-  /* net worth: switch accounts on and off */
-  const accts = document.querySelector(".worth ~ .accts");
-  if (accts) {
-    const out = document.querySelector(".worth output"), have = document.querySelector(".have"), owe = document.querySelector(".owe"), box = $$("input", accts), max = 43700;
-    let now = 34000, raf;
-    const sum = () => {
-      let h = 0, o = 0; box.forEach((c) => { if (c.checked) { const v = +c.value; v > 0 ? h += v : o -= v; } });
-      have.style.width = 100 * h / max + "%"; owe.style.width = 100 * o / max + "%";
-      const from = now, to = h - o, t0 = performance.now(); cancelAnimationFrame(raf);
-      const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-      const tick = (t) => { const k = still ? 1 : Math.min(1, Math.max(0, (t - t0) / 450)); now = from + (to - from) * (1 - (1 - k) ** 3); out.textContent = usd(now); if (k < 1) raf = requestAnimationFrame(tick); };
-      raf = requestAnimationFrame(tick);
-    };
-    accts.addEventListener("change", sum);
-  }
-
   /* reports: the sample household's twelve months, by month, quarter or year */
   const chart = document.querySelector(".chart");
   if (chart) {
@@ -122,10 +102,22 @@
     r.addEventListener("input", run); run();
   }
 
+  /* net worth: one event at a time, and what it does to each balance */
+  const moves = T("moves");
+  if (moves) {
+    const start = [3200, 12500, 28000, -1450], cells = $$(".tally div", moves), b = $$(".chips button", moves);
+    const E = { pay: [[-1450, 0, 0, 1450], "No change. The cash went down, and so did the debt."], save: [[-500, 500, 0, 0], "No change. It only switched accounts."], laptop: [[0, 0, 0, -900], "Down $900. You feel it when you buy, not when the bill comes."], payday: [[2400, 0, 0, 0], "Up $2,400. New money is what moves the total."] };
+    b.forEach((o) => o.addEventListener("click", () => {
+      press(b, o); const [d, t] = E[o.value], now = start.map((v, i) => v + d[i]);
+      cells.forEach((c, i) => { c.className = d[i] > 0 ? "up" : d[i] < 0 ? "down" : ""; c.querySelector("b").textContent = usd(now[i]); });
+      put(moves, ".big-n output", usd(now.reduce((s, v) => s + v, 0))); put(moves, ".say", t);
+    }));
+  }
+
   const goal = T("goal");
   if (goal) {
     const r = goal.querySelector("input");
-    const run = () => { const n = Math.ceil(3900 / r.value), d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + n); put(goal, ".slide output", usd(+r.value)); put(goal, ".big-n output", d.toLocaleDateString("en-US", { month: "long", year: "numeric" })); put(goal, ".say", n + " months from now"); };
+    const run = () => { const n = +r.value; put(goal, ".slide output", n + " months"); put(goal, ".big-n output", usd(Math.ceil(3900 / n)) + " a month"); put(goal, ".say", "for " + n + " months"); };
     r.addEventListener("input", run); run();
   }
 

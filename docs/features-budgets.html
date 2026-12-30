@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Budgets in Selnora</title>
-<meta name="description" content="Set budgets by category in Selnora Finance and see what’s left at a glance.">
+<meta name="description" content="Set a budget for each category in Selnora Finance and see what’s left as a green, amber or red ring.">
 <meta name="theme-color" content="#07090b">
 <link rel="canonical" href="https://selnora.app/features-budgets.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Selnora Finance">
 <meta property="og:url" content="https://selnora.app/features-budgets.html">
 <meta property="og:title" content="Budgets in Selnora">
-<meta property="og:description" content="Set budgets by category in Selnora Finance and see what’s left at a glance.">
+<meta property="og:description" content="Set a budget for each category in Selnora Finance and see what’s left as a green, amber or red ring.">
 <meta property="og:image" content="https://selnora.app/img/og-image.png?v=b14">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -19,9 +19,9 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
-<link rel="stylesheet" href="styles.css?v=b18">
-<link rel="stylesheet" href="features.css?v=b18">
-<script src="features.js?v=b18" defer></script>
+<link rel="stylesheet" href="styles.css?v=b19">
+<link rel="stylesheet" href="features.css?v=b19">
+<script src="features.js?v=b19" defer></script>
 <script>
 /* a refresh starts at the top of the page; going back returns to where you were */
 (() => { const n = performance.getEntriesByType("navigation")[0];
@@ -43,24 +43,14 @@
 </header>
 
 <main>
-<div class="wrap crumbs"><a href="features.html">Features</a><span aria-hidden="true">/</span>Budgets</div>
-<section class="lead"><div class="wrap">
-  <a class="in" href="features.html#everyday">Everyday money</a>
-  <h1>A budget you can read at a glance.</h1>
-  <p class="lede">Green while you’re comfortable, amber when you’re close, red once you’re over. That’s the whole system.</p>
-  <a class="btn primary" href="./#waitlist">Join the waiting list</a>
-</div></section>
-<section class="wrap big"><figure class="stage"><div class="tablet" style="view-transition-name:device"><div class="glass"><img class=on data-name="budget" src="img/screen-budget.webp?v=b18" width="1800" height="1350" alt="Selnora on an iPad: budget performance by category, situation report, spending breakdown and activity feed"></div></div><figcaption>Real Selnora Finance screen · Sample data</figcaption></figure>
-  <div class="looks" role="group" aria-label="Look closer at the screen"><button type="button" aria-pressed="true" data-show="budget" data-z="" data-t="Every category against its budget, beside the answers you check most.">The whole screen</button><button type="button" aria-pressed="false" data-show="budget" data-z="29,23,1.7" data-t="The dotted line shows how much of the month has gone, so you know if you’re ahead of it.">Pace</button><button type="button" aria-pressed="false" data-show="budget" data-z="29,76,1.7" data-t="What you planned, what you’ve spent and what’s left.">Every category</button><button type="button" aria-pressed="false" data-show="budget" data-z="79,23,2.2" data-t="“Am I on budget?” gets a plain answer, updated with every change.">Quick answers</button></div><p class="told" aria-live="polite">Every category against its budget, beside the answers you check most.</p>
-</section>
-<section class="band"><div class="wrap life"><div><h2>Friday night. Is there room for dinner out?</h2><p>You don’t need a spreadsheet at the restaurant. You need one number: what’s left for dining out this month.</p><p class=try>Add a few purchases and watch the ring change color.</p></div><div class="board" data-tool="ring"><div class="ringed"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="#2a343c"/><circle class="arc" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="100" stroke-dashoffset="27.4"/></svg><div class="big-n">Dining out, of $350<output aria-live="polite">$96 left</output><span class="say">Comfortable</span></div></div><div class="chips"><button type="button" value="64" aria-pressed="false">Dinner $64</button><button type="button" value="28" aria-pressed="false">Takeout $28</button><button type="button" value="6" aria-pressed="false">Coffee $6</button></div><small>Illustration with made-up numbers.</small></div></div></section>
-<section class="wrap"><div class="pocket"><div class="txt"><h2>Rings for what you care about.</h2><p>Pin a few categories to the top, and check them on your iPhone before you pay.</p><small>Real Selnora Finance screen · Sample data</small></div><div class="hand"><img src="img/iphone-rings.webp?v=b14" width="880" height="1912" alt="Category rings on an iPhone, with shopping $12 over and money left in other categories" loading="lazy"></div></div></section>
-<section class="band"><div class="wrap cando"><h2>What you can do.</h2><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Start from a template</b>Standard, lean month, holiday or debt sprint.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Plan ahead</b>Look at your budget six months out.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Separate fixed from flexible</b>Rent isn’t a choice this month. Takeout is.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Make your own categories</b>Create one from any transaction.</div></li></ul></div></section>
-<section class="band" style="padding-top:0"><div class="wrap cando"><h2>Common questions</h2><div class="faq"><details><summary>What if I go over in one category?</summary><p>It turns red and shows how much you’re over. Your total for the month sits above it, so you can see whether it matters.</p></details><details><summary>Can I change my budget partway through the month?</summary><p>Yes. Edit any amount in the Budget Planner.</p></details></div></div></section>
-<section class="band next" style="padding-top:0"><div class="wrap"><h2>Keep exploring</h2>
-  <a class="onward" href="features-cash-flow.html"><div class="txt"><h3>Cash flow &amp; bills</h3><p>See what’s coming before it lands.</p><span>Open this topic →</span></div><div class="slab"><div class="tablet"><div class="glass"><img class=on data-name="cashflow" src="img/screen-cashflow.webp?v=b18" width="1800" height="1350" alt="" loading=lazy></div></div></div></a>
-  <div class="others"><a href="features-accounts.html">Accounts &amp; net worth</a><a href="features-reports.html">Reports &amp; insights</a><a href="features-investments.html">Investments</a><a href="features-debt.html">Debt payoff</a><a href="features-goals.html">Goals &amp; savings</a><a href="features-import.html">Bring your data in</a><a href="features-currencies.html">Currencies &amp; languages</a><a href="features-backups.html">Backups &amp; privacy</a><a href="features-assistant.html">AI Assistant</a></div>
-</div></section>
+<nav class="topicbar" aria-label="Topics"><div class="wrap"><ul><li><a href="features-accounts.html">Net worth</a></li><li><a href="features-budgets.html" aria-current=page>Budgets</a></li><li><a href="features-cash-flow.html">Cash flow</a></li><li><a href="features-reports.html">Reports</a></li><li><a href="features-investments.html">Investments</a></li><li><a href="features-debt.html">Debt</a></li><li><a href="features-goals.html">Goals</a></li><li><a href="features-import.html">Importing</a></li><li><a href="features-currencies.html">Currencies</a></li><li><a href="features-backups.html">Backups</a></li><li><a href="features-assistant.html">Assistant</a></li></ul></div></nav>
+<section class="wrap open"><div class="pitch"><h1>Green, amber, red.</h1><p class="lede">Every category gets a color. Green is comfortable, amber is close, and red means you’re over. You can read it from across the kitchen.</p><a class="btn primary" href="./#waitlist">Join the waiting list</a></div><div class="board" data-tool="ring"><div class="ask"><h2>The school list just arrived.</h2><p>Add things to the cart and see when the ring changes color.</p></div><div class="ringed"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" stroke="#2a343c"/><circle class="arc" cx="60" cy="60" r="50" pathLength="100" stroke-dasharray="100" stroke-dashoffset="27.4"/></svg><div class="big-n">Kids’ things, of $350<output aria-live="polite">$96 left</output><span class="say">Comfortable</span></div></div><div class="chips"><button type="button" value="64" aria-pressed="false">Sneakers $64</button><button type="button" value="28" aria-pressed="false">Lunchbox $28</button><button type="button" value="6" aria-pressed="false">Pencils $6</button></div><small>Illustration with made-up numbers.</small></div></section>
+<section class="wrap room"><div class="rule"><h2>On your iPad</h2><p>A month of spending on one screen.</p></div>
+<div class="big"><figure class="stage"><div class="tablet" style="view-transition-name:device"><div class="glass"><img class=on data-name="budget" src="img/screen-budget.webp?v=b18" width="1800" height="1350" alt="Selnora on an iPad: budget performance by category, situation report, spending breakdown and activity feed"></div></div></figure>
+<div class="looks n4" role="group" aria-label="Look closer at the screen"><button type="button" aria-pressed="true" data-show="budget" data-z=""><b>The whole screen</b><span>Each category measured against its budget.</span></button><button type="button" aria-pressed="false" data-show="budget" data-z="29,23,1.7"><b>Pace</b><span>The dotted line marks how much of the month is gone.</span></button><button type="button" aria-pressed="false" data-show="budget" data-z="29,76,1.7"><b>Category by category</b><span>Planned, spent and left, down to the dollar.</span></button><button type="button" aria-pressed="false" data-show="budget" data-z="79,23,2.2"><b>Straight answers</b><span>“Am I on budget?” is answered here, and it updates as you add things.</span></button></div><p class="src">Taken in Explore Demo, with a made-up household.</p></div></section>
+<section class="wrap"><div class="pocket"><div class="txt"><h2>Rings for what you care about.</h2><p>Pin a few categories to the top, and check them on your iPhone before you pay.</p><small>Taken in Explore Demo, with a made-up household.</small></div><div class="hand"><img src="img/iphone-rings.webp?v=b14" width="880" height="1912" alt="Category rings on an iPhone, with shopping $12 over and money left in other categories" loading="lazy"></div></div></section>
+<section class="wrap room split"><div><div class="rule"><h2>Selnora’s job</h2><p>Watching the categories.</p></div><dl><div><dt>Gives you a head start</dt><dd>Begin with a standard, lean month, holiday or debt sprint template.</dd></div><div><dt>Looks ahead</dt><dd>See your budget six months out.</dd></div><div><dt>Splits fixed from flexible</dt><dd>Rent is settled. Takeout isn’t.</dd></div><div><dt>Shows the whole month</dt><dd>A red category sits under your total, so you can tell whether it matters.</dd></div></dl></div><div class="yours"><div class="rule"><h2>Your call</h2><p></p></div><ul><li>The amounts. Change any of them in the Budget Planner, even mid-month.</li><li>The categories. Make a new one from any transaction.</li></ul></div></section>
+<nav class="wrap pager" aria-label="More of the tour"><a href="features-accounts.html" rel="prev"><span>Back</span><b>Net worth</b></a><a class="mid" href="features.html">The whole tour</a><a href="features-cash-flow.html" rel="next"><span>Next</span><b>Cash flow</b></a></nav>
 </main>
 
 <footer>
