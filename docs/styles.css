@@ -126,6 +126,7 @@ p{margin:0}
 .moving .tour-panel.before,.moving .tour-panel.after{transition:opacity .2s ease,transform .45s var(--glide),visibility 0s .2s}
 .tour-panel h3{font-size:clamp(28px,3.2vw,42px);line-height:1.1}
 .tour-panel .shot{box-shadow:none}
+.tour-panel .shot.compact{max-width:514px}
 .tour-panel .shot.phone{max-height:460px}
 .steps{margin:6px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
 .row .steps li{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}

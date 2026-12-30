@@ -143,14 +143,14 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         </div></article>
         <article class="tour-panel" id="switching" role="tabpanel" aria-labelledby="tab-switching"><div class="row flip">
           <div class="text"><h3>Switching apps? Bring your history.</h3><p>Move over one account at a time, and check each one before you bring in the next.</p>
-            <ol class="steps"><li><span class="num">1</span><div><h4>Export</h4><p>Save your transactions from your old app as a CSV file.</p></div></li><li><span class="num">2</span><div><h4>Import</h4><p>Open the file in Selnora. Duplicates are flagged and categories suggested.</p></div></li><li><span class="num">3</span><div><h4>Compare</h4><p>Check the balance and dates against your old app.</p></div></li></ol>
+            <ol class="steps"><li><span class="num">1</span><div><h4>Export</h4><p>Save your transactions from your old app as a CSV file.</p></div></li><li><span class="num">2</span><div><h4>Import</h4><p>Selnora reads the file on your device, flags duplicates and suggests categories.</p></div></li><li><span class="num">3</span><div><h4>Compare</h4><p>Check the balance and dates against your old app.</p></div></li></ol>
             <p class="small muted">Your file needs spending as negative amounts, or money out and money in as separate columns.</p></div>
-          <div class="shot ph" data-needs="switching">Your import screenshot goes here</div>
+          <div class="shot"><img src="img/import-csv.webp?v=b16" width="952" height="660" alt="Import step in Selnora: a CSV file from another app listed as 12 new transactions with dates, amounts and categories, ready to import"></div>
         </div></article>
         <article class="tour-panel" id="backups" role="tabpanel" aria-labelledby="tab-backups"><div class="row flip">
-          <div class="text"><h3>Backups with a password.</h3><p>Export a backup file and keep it where you like. It is password-protected by default.</p>
-            <ol class="steps"><li><span class="num">1</span><div><h4>Export</h4><p>Go to Settings, then Your Data.</p></div></li><li><span class="num">2</span><div><h4>Set a password</h4><p>Keep it somewhere safe, because we can't recover it.</p></div></li><li><span class="num">3</span><div><h4>Store it</h4><p>Save the file wherever you choose.</p></div></li></ol></div>
-          <div class="shot ph" data-needs="backups">Your backup screenshot goes here</div>
+          <div class="text"><h3>Backups with a password.</h3><p>Save everything in Selnora to one file, and restore it whenever you need to. A password is on by default.</p>
+            <ol class="steps"><li><span class="num">1</span><div><h4>Export</h4><p>Go to Settings, then Your Data, and choose Back up.</p></div></li><li><span class="num">2</span><div><h4>Set a password</h4><p>Write it down. We don't keep it, and the backup can't be opened without it.</p></div></li><li><span class="num">3</span><div><h4>Store it</h4><p>Use iCloud Drive, your device or a USB drive.</p></div></li></ol></div>
+          <div class="shot compact"><img src="img/backup-lock.webp?v=b16" width="512" height="358" alt="Backup screen with Lock with a password switched on, two password boxes and a reminder to write the password down"></div>
         </div></article>
         <article class="tour-panel" id="apple-pay" role="tabpanel" aria-labelledby="tab-apple-pay"><div class="row flip">
           <div class="text"><h3>Pay, and it logs itself.</h3><p>Set up a shortcut once, and your Apple Pay purchases go to Selnora for you.</p>
@@ -222,7 +222,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     <dl>
       <div><dt>Sign in with Apple</dt><dd>No new password to remember. The app never asks for your name or email address.</dd></div>
       <div><dt>Synced through your iCloud</dt><dd>Your data follows you across your Mac, iPad and iPhone through your own iCloud.</dd></div>
-      <div><dt>Backups with a password</dt><dd>Export a backup file and keep it where you like. It's password-protected by default, and only you know the password.</dd></div>
+      <div><dt>Backups with a password</dt><dd>Export a backup file and keep it where you like. It's password-protected by default, and it can't be opened without the password.</dd></div>
       <div><dt>Yours to delete</dt><dd>Delete your account and data in Settings, or erase everything and start over. The <a href="privacy.html">privacy policy</a> explains both.</dd></div>
     </dl>
   </div>
