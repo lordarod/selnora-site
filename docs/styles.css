@@ -127,13 +127,14 @@ p{margin:0}
 .tour-panel h3{font-size:clamp(28px,3.2vw,42px);line-height:1.1}
 .tour-panel .shot{box-shadow:none}
 .tour-panel .shot.phone{max-height:460px}
-.stepped .lede{margin-top:16px;text-wrap:pretty}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:36px 0 0;padding:0;list-style:none;border-block:1px solid var(--line)}
-.steps li{padding:28px 28px 30px;border-left:1px solid var(--line)}
-.steps li:first-child{border-left:0;padding-left:0}
-.steps .num{color:var(--mint);font-size:15px}
-.steps h4{margin:10px 0 8px;font-size:21px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
-.steps p{color:var(--dim)}
+.steps{margin:6px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.row .steps li{display:flex;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.row .steps li::before{content:none}
+.steps .num{flex:0 0 12px;color:var(--mint);font-size:15px;line-height:1.75}
+.steps h4{margin:0;color:var(--ink);font-size:18px;line-height:1.4;font-weight:700;letter-spacing:-.01em}
+.row .steps p{color:var(--dim);font-size:16px}
+/* stand-in while a screenshot is on its way */
+.ph{display:grid;place-items:center;aspect-ratio:13/8;border-style:dashed;color:var(--mute);padding:24px;text-align:center}
 .lang{border:1px solid var(--line2);border-radius:16px;background:var(--panel);padding:clamp(20px,2.4vw,32px);display:grid;gap:22px}
 .lang-btns{display:flex;flex-wrap:wrap;gap:8px}
 .lang-btns button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--ink);font:600 15px Manrope,system-ui,sans-serif;cursor:pointer;transition:border-color .2s,color .2s}
@@ -147,9 +148,6 @@ p{margin:0}
 .ready .tour-stage{align-items:start}
 .moving .tour-stage{transition:height .45s var(--glide)}
 .ready .tour-tabs{width:auto;max-width:none;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);border-inline:0;border-radius:0}
-.steps{grid-template-columns:minmax(0,1fr)}
-.steps li,.steps li:first-child{border-left:0;padding:20px 0}
-.steps li+li{border-top:1px solid var(--line)}
 }
 @media(prefers-reduced-motion:reduce){.moving .tour-pill,.moving .tour-stage,.moving .tour-panel,.moving .tour-panel.before,.moving .tour-panel.after{transition:none}.tour-panel.before,.tour-panel.after{transform:none}.lang p{animation:none}}
 

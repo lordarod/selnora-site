@@ -141,14 +141,21 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
           <div class="text"><h3>Reports you can hand over.</h3><p>Start with a monthly, quarterly or annual summary, or build your own report from the fields you choose.</p><ul><li>Drag in fields, then see them as a chart or a table</li><li>Compare each category with its budget</li><li>Export to PDF, CSV or Excel for your accountant</li></ul></div>
           <div class="shot"><img src="img/report-builder.webp?v=b16" width="1318" height="712" alt="Report Builder with fields such as category, merchant and tag beside a ring chart of spending by category over 90 days"></div>
         </div></article>
-        <article class="tour-panel" id="switching" role="tabpanel" aria-labelledby="tab-switching"><div class="stepped"><h3>Switching apps? Bring your history.</h3><p class="lede">Move over one account at a time, and check each one before you bring in the next.</p>
-          <ol class="steps"><li><span class="num">1</span><h4>Export</h4><p>Save your transactions from your old app or bank as a CSV file.</p></li><li><span class="num">2</span><h4>Import</h4><p>Open the file in Selnora. Duplicates are flagged and categories suggested.</p></li><li><span class="num">3</span><h4>Compare</h4><p>Check the balance and dates against your old app, then add the next account.</p></li></ol>
+        <article class="tour-panel" id="switching" role="tabpanel" aria-labelledby="tab-switching"><div class="row flip">
+          <div class="text"><h3>Switching apps? Bring your history.</h3><p>Move over one account at a time, and check each one before you bring in the next.</p>
+            <ol class="steps"><li><span class="num">1</span><div><h4>Export</h4><p>Save your transactions from your old app as a CSV file.</p></div></li><li><span class="num">2</span><div><h4>Import</h4><p>Open the file in Selnora. Duplicates are flagged and categories suggested.</p></div></li><li><span class="num">3</span><div><h4>Compare</h4><p>Check the balance and dates against your old app.</p></div></li></ol>
+            <p class="small muted">Your file needs spending as negative amounts, or money out and money in as separate columns.</p></div>
+          <div class="shot ph" data-needs="switching">Your import screenshot goes here</div>
         </div></article>
-        <article class="tour-panel" id="backups" role="tabpanel" aria-labelledby="tab-backups"><div class="stepped"><h3>Backups with a password.</h3><p class="lede">Export a backup file and keep it where you like. It is password-protected by default.</p>
-          <ol class="steps"><li><span class="num">1</span><h4>Export</h4><p>Go to Settings, then Your Data.</p></li><li><span class="num">2</span><h4>Set a password</h4><p>Keep it somewhere safe, because we can't recover it.</p></li><li><span class="num">3</span><h4>Store it</h4><p>Save the file wherever you choose.</p></li></ol>
+        <article class="tour-panel" id="backups" role="tabpanel" aria-labelledby="tab-backups"><div class="row flip">
+          <div class="text"><h3>Backups with a password.</h3><p>Export a backup file and keep it where you like. It is password-protected by default.</p>
+            <ol class="steps"><li><span class="num">1</span><div><h4>Export</h4><p>Go to Settings, then Your Data.</p></div></li><li><span class="num">2</span><div><h4>Set a password</h4><p>Keep it somewhere safe, because we can't recover it.</p></div></li><li><span class="num">3</span><div><h4>Store it</h4><p>Save the file wherever you choose.</p></div></li></ol></div>
+          <div class="shot ph" data-needs="backups">Your backup screenshot goes here</div>
         </div></article>
-        <article class="tour-panel" id="apple-pay" role="tabpanel" aria-labelledby="tab-apple-pay"><div class="stepped"><h3>Pay, and it logs itself.</h3><p class="lede">Set up a shortcut once, and your Apple Pay purchases go to Selnora for you.</p>
-          <ol class="steps"><li><span class="num">1</span><h4>Set it up</h4><p>Create the automation in Apple's Shortcuts app. You can turn it off there at any time.</p></li><li><span class="num">2</span><h4>Pay as usual</h4><p>Use Apple Pay the way you always do.</p></li><li><span class="num">3</span><h4>See it in Selnora</h4><p>The shortcut passes the purchase to the app.</p></li></ol>
+        <article class="tour-panel" id="apple-pay" role="tabpanel" aria-labelledby="tab-apple-pay"><div class="row flip">
+          <div class="text"><h3>Pay, and it logs itself.</h3><p>Set up a shortcut once, and your Apple Pay purchases go to Selnora for you.</p>
+            <ol class="steps"><li><span class="num">1</span><div><h4>Set it up</h4><p>Create the automation in Apple's Shortcuts app. You can turn it off there at any time.</p></div></li><li><span class="num">2</span><div><h4>Pay as usual</h4><p>Use Apple Pay the way you always do.</p></div></li><li><span class="num">3</span><div><h4>See it in Selnora</h4><p>The shortcut passes the purchase to the app.</p></div></li></ol></div>
+          <div class="shot ph" data-needs="apple-pay">Your Apple Pay shortcut screenshot goes here</div>
         </div></article>
         <article class="tour-panel" id="currencies" role="tabpanel" aria-labelledby="tab-currencies"><div class="row flip">
           <div class="text"><h3>Spend in one currency, track in another.</h3><p>Choose your currency from the bar at the top of the app. Receipts in other currencies are converted for you.</p><ul><li>Daily exchange rates from the European Central Bank</li><li>Updated once per working day</li></ul></div>
@@ -231,6 +238,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       <details><summary>Do I need an account?</summary><p>You sign in with your Apple Account, so there's no new password. Explore Demo lets you look around with sample data.</p></details>
       <details><summary>Where is my data stored?</summary><p>Your financial records are on your devices and in your own iCloud. We can't read them there, and our database doesn't store them. The <a href="privacy.html">privacy policy</a> has the details, including how to delete it.</p></details>
       <details><summary>Does Selnora connect to my bank?</summary><p>No. You add transactions by hand, import a statement, scan a receipt, or set up an Apple Pay shortcut.</p></details>
+      <details><summary>Can I bring my transactions from another app?</summary><p>Yes, if it can export a CSV file. Spending needs to be negative, or money out and money in need their own columns.</p></details>
       <details><summary>Are investment prices updated for me?</summary><p>No. You enter prices yourself, and Selnora works out your gains and allocation from them.</p></details>
       <details><summary>Is Selnora financial advice?</summary><p>No. Selnora is a planning tool. It isn't a bank, broker or adviser, and nothing in it is financial advice.</p></details>
     </div>
