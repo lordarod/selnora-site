@@ -116,6 +116,20 @@ body:has(.dock) footer{padding-bottom:104px}
 .all .home{--on:#f3f7f6;background:#07110f;display:flex;align-items:flex-end;color:#f3f7f6}
 @media(max-width:760px){.all>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.all a{height:92px;padding:12px 14px;font-size:16px;border-radius:20px}.all .art{width:62px;right:10px}.all{border-radius:28px;padding:8px}}
 @media(prefers-reduced-motion:reduce){.mv,.poster,.all,.all a,.steps article{transition:none}}
+/* moving from another app */
+.src{margin:20px 0 0;font-size:13.5px;color:var(--mute)}
+.move{padding-top:clamp(72px,9vw,140px)}
+.top2{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(28px,5vw,88px);align-items:end}
+.move h2{font-size:clamp(38px,5.6vw,80px);letter-spacing:-.04em;line-height:1}.top2 p{color:var(--dim);font-size:19px}
+.win{display:block;margin-top:clamp(32px,4vw,56px);padding:clamp(16px,3.6vw,52px) clamp(14px,3.6vw,52px);border-radius:clamp(26px,3vw,40px);background:var(--tone);overflow:hidden}
+.win img{width:100%;filter:drop-shadow(0 24px 40px rgba(0,8,50,.45))}
+.fix{list-style:none;margin:clamp(12px,1.4vw,20px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.fix li,.undo{border-radius:clamp(26px,3vw,40px);overflow:hidden;background:var(--panel2)}
+.fix img{width:100%;height:156px;object-fit:contain;background:#171b24;padding:0 14px}
+.fix div{padding:24px 28px 30px}.move h3{font-size:clamp(22px,2vw,27px);letter-spacing:-.025em;line-height:1.15}.fix p,.undo p{margin-top:10px;color:var(--dim)}
+.undo{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,48px);align-items:center;margin-top:clamp(12px,1.4vw,20px);padding:clamp(24px,3vw,44px);background:var(--tone);color:var(--on)}
+.undo p{color:inherit}.undo img{justify-self:end}
+@media(max-width:860px){.top2,.undo{grid-template-columns:minmax(0,1fr)}.fix{grid-template-columns:minmax(0,1fr)}.fix img{height:auto;padding:26px 14px;width:min(100%,430px)}.fix li{background:#171b24}.fix div{background:var(--panel2)}}
 .board .chips button[aria-pressed=true],.seg button[aria-pressed=true]{color:#07110f}
 .tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:22px;border-radius:14px;overflow:hidden;background:var(--line);box-shadow:0 0 0 1px var(--line)}
 .tally div{padding:13px 16px;background:var(--panel);color:var(--mute);font-size:14.5px;transition:background .3s}
