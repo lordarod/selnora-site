@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backups and privacy in Selnora</title>
+<meta name="description" content="Save password-protected backups of your Selnora Finance data and keep them where you like.">
+<meta name="theme-color" content="#07090b">
+<link rel="canonical" href="https://selnora.app/features-backups.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Selnora Finance">
+<meta property="og:url" content="https://selnora.app/features-backups.html">
+<meta property="og:title" content="Backups and privacy in Selnora">
+<meta property="og:description" content="Save password-protected backups of your Selnora Finance data and keep them where you like.">
+<meta property="og:image" content="https://selnora.app/img/og-image.png?v=b14">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
+<link rel="stylesheet" href="styles.css?v=b18">
+<link rel="stylesheet" href="features.css?v=b18">
+<script src="features.js?v=b18" defer></script>
+<script>
+/* a refresh starts at the top of the page; going back returns to where you were */
+(() => { const n = performance.getEntriesByType("navigation")[0];
+  if (n && n.type === "reload") { history.scrollRestoration = "manual"; if (location.hash) history.replaceState(null, "", location.pathname + location.search); addEventListener("load", () => { scrollTo({ top: 0, behavior: "instant" }); history.scrollRestoration = "auto"; }); scrollTo(0, 0); } })();
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Selnora Finance home"><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="162" height="36"></a>
+    <ul>
+      <li><a href="features.html" aria-current="page">Features</a></li>
+      <li><a href="./#privacy">Privacy</a></li>
+      <li><a href="./#faq">FAQ</a></li>
+      <li><a href="support.html">Support</a></li>
+    </ul>
+    <a class="btn primary" href="./#waitlist">Join the list</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap crumbs"><a href="features.html">Features</a><span aria-hidden="true">/</span>Backups &amp; privacy</div>
+<section class="lead"><div class="wrap">
+  <a class="in" href="features.html#setup">Set up your way</a>
+  <h1>Your copy. Your password.</h1>
+  <p class="lede">Save everything in Selnora to one file, lock it, and keep it wherever you like.</p>
+  <a class="btn primary" href="./#waitlist">Join the waiting list</a>
+</div></section>
+<section class="wrap big"><figure class="stage"><div class="tablet" style="view-transition-name:device"><div class="glass"><img class=on data-name="backup" src="img/screen-backup.webp?v=b18" width="1800" height="1350" alt="Saving a backup file locked with a password"><img data-name="yourdata" src="img/screen-yourdata.webp?v=b18" width="1800" height="1350" alt="Your Data, with options to back up, restore, export or erase" loading=lazy></div></div><figcaption>Real Selnora Finance screen</figcaption></figure>
+  <div class="looks" role="group" aria-label="Look closer at the screen"><button type="button" aria-pressed="true" data-show="backup" data-z="50,50,1.35" data-t="Choose a password before you save. It’s on by default.">Lock it</button><button type="button" aria-pressed="false" data-show="yourdata" data-z="50,45,1.25" data-t="Back up, restore, export or erase, all in one place.">Your data</button></div><p class="told" aria-live="polite">Choose a password before you save. It’s on by default.</p>
+</section>
+<section class="band"><div class="wrap life"><div><h2>New Mac, spilled coffee, change of heart.</h2><p>iCloud keeps your devices in sync. A backup is different: it’s a copy that stays exactly as it was on the day you made it.</p><p class=try>Turn the lock off to see why it’s on by default.</p></div><div class="board" data-tool="lock"><div class="big-n">Selnora backup<output aria-live="polite">Locked</output></div><p class="say" style="margin-top:12px;min-height:5em;color:var(--dim)">Nobody can open this file without the password. That includes us, so write it down.</p><div class="accts"><label><input type="checkbox" checked><span>Lock with a password</span><span></span></label></div><small>Illustration.</small></div></div></section>
+
+<section class="band"><div class="wrap cando"><h2>What you can do.</h2><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Back up everything</b>Accounts, transactions, budgets, debts, goals, investments, receipts and settings in one file.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Look before you restore</b>See what’s in a backup before anything changes.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Take your data elsewhere</b>Export CSV files that other apps can read.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Delete it all</b>Erase your data and start over, or delete your account, from Settings.</div></li></ul></div></section>
+<section class="band" style="padding-top:0"><div class="wrap cando"><h2>Common questions</h2><div class="faq"><details><summary>What if I forget the backup password?</summary><p>We can’t recover it, and the backup can’t be opened without it. Keep it somewhere safe.</p></details><details><summary>Where is my data stored?</summary><p>On your devices and in your own iCloud. We can’t read your financial records there, and our database doesn’t store them. The <a href="privacy.html">privacy policy</a> has the details.</p></details><details><summary>Are there ads or trackers?</summary><p>No. No ads, no trackers, and nothing sold.</p></details></div></div></section>
+<section class="band next" style="padding-top:0"><div class="wrap"><h2>Keep exploring</h2>
+  <a class="onward" href="features-currencies.html"><div class="txt"><h3>Currencies &amp; languages</h3><p>Make Selnora speak your language.</p><span>Open this topic →</span></div><div class="slab"><div class="tablet"><div class="glass"><img class=on data-name="accounts" src="img/screen-accounts.webp?v=b18" width="1800" height="1350" alt="" loading=lazy></div></div></div></a>
+  <div class="others"><a href="features-accounts.html">Accounts &amp; net worth</a><a href="features-budgets.html">Budgets</a><a href="features-cash-flow.html">Cash flow &amp; bills</a><a href="features-reports.html">Reports &amp; insights</a><a href="features-investments.html">Investments</a><a href="features-debt.html">Debt payoff</a><a href="features-goals.html">Goals &amp; savings</a><a href="features-import.html">Bring your data in</a><a href="features-assistant.html">AI Assistant</a></div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="171" height="38"><p>See your money clearly.</p><p class="origin">Forged in the Golden State.</p></div>
+    <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="./#privacy">Privacy</a></li><li><a href="./#faq">FAQ</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="mailto:support@selnora.app">support@selnora.app</a></li></ul></div>
+    <div class="legal"><span>© 2026 Selnora Finance. All rights reserved.</span><span>A planning tool, not financial advice.</span></div>
+  </div>
+</footer>
+</body>
+</html>

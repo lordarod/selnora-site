@@ -24,21 +24,21 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
-<link rel="stylesheet" href="styles.css?v=b16">
+<link rel="stylesheet" href="styles.css?v=b18">
+<link rel="stylesheet" href="features.css?v=b18">
+<script src="features.js?v=b18" defer></script>
 <script>
-/* a refresh always starts at the top of the page; shared links to a section (#faq) still open there */
-if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+/* a refresh starts at the top of the page; going back returns to where you were */
 (() => { const n = performance.getEntriesByType("navigation")[0];
-  if (n && n.type === "reload") { if (location.hash) history.replaceState(null, "", location.pathname + location.search); addEventListener("load", () => scrollTo({ top: 0, behavior: "instant" })); scrollTo(0, 0); } })();
+  if (n && n.type === "reload") { history.scrollRestoration = "manual"; if (location.hash) history.replaceState(null, "", location.pathname + location.search); addEventListener("load", () => { scrollTo({ top: 0, behavior: "instant" }); history.scrollRestoration = "auto"; }); scrollTo(0, 0); } })();
 </script>
 </head>
 <body>
-
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="./" aria-label="Selnora Finance home"><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="162" height="36"></a>
     <ul>
-      <li><a href="#features">Features</a></li>
+      <li><a href="features.html">Features</a></li>
       <li><a href="#privacy">Privacy</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="support.html">Support</a></li>
@@ -56,7 +56,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         <p class="lede">Accounts, budgets, investments, debt and goals in one calm place, on Mac, iPad and iPhone, in sync through your iCloud.</p>
         <div class="ctas">
           <a class="btn primary" href="#waitlist">Join the waiting list</a>
-          <a class="btn ghost" href="#features">See what it does</a>
+          <a class="btn ghost" href="features.html">See what it does</a>
         </div>
         <p class="small muted">In beta testing. Coming to the App Store.</p>
       </div>
@@ -112,6 +112,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         <h2>Snap a receipt. It fills itself in.</h2>
         <p>Take a photo or drop in a PDF. Selnora reads the merchant, total and date on your device, suggests the category you used last time, and keeps the receipt with the transaction.</p>
         <ul>
+          <li>Capture or upload receipts on iPhone, iPad and Mac</li>
           <li>Photos, HEIC and PDF invoices</li>
           <li>Other currencies converted at daily exchange rates</li>
           <li>You check the details before anything is saved</li>
@@ -122,85 +123,17 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   </div>
 </section>
 
-<section class="band" style="padding-top:0" id="more" aria-labelledby="tour-title">
-  <div class="wrap">
-    <h2 id="tour-title">Make Selnora yours.</h2>
-    <p class="lede" style="margin-top:16px">Pick one to look inside.</p>
-    <div class="tour" id="tour">
-      <div class="tour-tabs" role="tablist" aria-label="More Selnora features"><span class="tour-pill" aria-hidden="true"></span>
-        <button type="button" role="tab" id="tab-reports" aria-controls="reports" aria-selected="true">Reports</button>
-        <button type="button" role="tab" id="tab-switching" aria-controls="switching" aria-selected="false">Switching apps</button>
-        <button type="button" role="tab" id="tab-backups" aria-controls="backups" aria-selected="false">Backups</button>
-        <button type="button" role="tab" id="tab-apple-pay" aria-controls="apple-pay" aria-selected="false">Apple Pay</button>
-        <button type="button" role="tab" id="tab-currencies" aria-controls="currencies" aria-selected="false">Currencies</button>
-        <button type="button" role="tab" id="tab-languages" aria-controls="languages" aria-selected="false">Languages</button>
-        <button type="button" role="tab" id="tab-demo" aria-controls="demo" aria-selected="false">Explore Demo</button>
-        <button type="button" role="tab" id="tab-assistant" aria-controls="assistant" aria-selected="false">AI Assistant</button>
-      </div>
-      <div class="tour-stage">
-        <article class="tour-panel" id="reports" role="tabpanel" aria-labelledby="tab-reports"><div class="row flip">
-          <div class="text"><h3>Reports you can hand over.</h3><p>Start with a monthly, quarterly or annual summary, or build your own report from the fields you choose.</p><ul><li>Drag in fields, then see them as a chart or a table</li><li>Compare each category with its budget</li><li>Export to PDF, CSV or Excel for your accountant</li></ul></div>
-          <figure class="pic"><div class="shot"><img src="img/report-builder.webp?v=b16" width="1318" height="712" alt="Report Builder with fields such as category, merchant and tag beside a ring chart of spending by category over 90 days"></div><figcaption>Real Selnora Finance screen · Sample data</figcaption></figure>
-        </div></article>
-        <article class="tour-panel" id="switching" role="tabpanel" aria-labelledby="tab-switching"><div class="row flip">
-          <div class="text"><h3>Switching apps? Bring your history.</h3><p>Move over one account at a time, and check each one before you bring in the next.</p>
-            <ol class="steps"><li><span class="num">1</span><div><h4>Export</h4><p>Save your transactions from your old app as a CSV file.</p></div></li><li><span class="num">2</span><div><h4>Import</h4><p>Selnora reads the file on your device, flags duplicates and suggests categories.</p></div></li><li><span class="num">3</span><div><h4>Compare</h4><p>Check the balance and dates against your old app.</p></div></li></ol>
-            <p class="small muted">Your file needs spending as negative amounts, or money out and money in as separate columns.</p></div>
-          <figure class="pic"><div class="shot"><img src="img/import-csv.webp?v=b16" width="952" height="660" alt="Import step in Selnora: a CSV file from another app listed as 12 new transactions with dates, amounts and categories, ready to import"></div><figcaption>Real Selnora Finance screen · Sample data</figcaption></figure>
-        </div></article>
-        <article class="tour-panel" id="backups" role="tabpanel" aria-labelledby="tab-backups"><div class="row flip">
-          <div class="text"><h3>Backups with a password.</h3><p>Save everything in Selnora to one file, and restore it whenever you need to. A password is on by default.</p>
-            <ol class="steps"><li><span class="num">1</span><div><h4>Export</h4><p>Go to Settings, then Your Data, and choose Back up.</p></div></li><li><span class="num">2</span><div><h4>Set a password</h4><p>Write it down. We don't keep it, and the backup can't be opened without it.</p></div></li><li><span class="num">3</span><div><h4>Store it</h4><p>Use iCloud Drive, your device or a USB drive.</p></div></li></ol></div>
-          <figure class="pic"><div class="shot compact"><img src="img/backup-lock.webp?v=b16" width="512" height="358" alt="Backup screen with Lock with a password switched on, two password boxes and a reminder to write the password down"></div><figcaption>Real Selnora Finance screen</figcaption></figure>
-        </div></article>
-        <article class="tour-panel" id="apple-pay" role="tabpanel" aria-labelledby="tab-apple-pay"><div class="stepped">
-          <h3>Pay, and it logs itself.</h3>
-          <p class="lede">Set up a shortcut once on your iPhone, and Selnora logs each Apple Pay purchase, on any card in Wallet.</p>
-          <ol class="steps"><li><span class="num">1</span><div><h4>Set it up</h4><p>Follow five steps in Apple's Shortcuts app. You can turn it off there at any time.</p></div></li><li><span class="num">2</span><div><h4>Pay as usual</h4><p>Use Apple Pay the way you always do.</p></div></li><li><span class="num">3</span><div><h4>See it in Selnora</h4><p>Each purchase appears as pending. Your bank's copy replaces it when you import the statement.</p></div></li></ol>
-        </div></article>
-        <article class="tour-panel" id="currencies" role="tabpanel" aria-labelledby="tab-currencies"><div class="row flip">
-          <div class="text"><h3>See it all in your currency.</h3><p>Choose from eight currencies at the top of the app. Selnora stores your amounts in US dollars and shows them in the one you pick.</p><ul><li>US, Canadian and Australian dollars, euros, pounds, Mexican pesos, yen and Swiss francs</li><li>Daily reference rates from the European Central Bank, for information only</li><li>Receipts in other currencies are converted for you</li></ul></div>
-          <figure class="pic"><div class="shot phone"><img src="img/iphone-currency.webp?v=b16" width="880" height="1912" alt="Display currency menu open over the Selnora dashboard on an iPhone, with US dollar selected and daily rates for seven other currencies"></div><figcaption>Real Selnora Finance screen · Sample data</figcaption></figure>
-        </div></article>
-        <article class="tour-panel" id="languages" role="tabpanel" aria-labelledby="tab-languages"><div class="row">
-          <div class="text"><h3>Switch languages on the fly.</h3><p>Selnora speaks English, Spanish and French. Change it from the bar at the top of the app. Tap a language to see these lines change.</p></div>
-          <div class="lang" id="lang-demo">
-            <div class="lang-btns" role="group" aria-label="Choose a language"><button type="button" data-l="en" aria-pressed="true" lang="en">English</button><button type="button" data-l="es" aria-pressed="false" lang="es">Español</button><button type="button" data-l="fr" aria-pressed="false" lang="fr">Français</button></div>
-            <div class="lang-text" aria-live="polite">
-              <p data-t="en" lang="en"><b>See your money clearly.</b> Accounts, budgets, investments, debt and goals in one calm place.</p>
-              <p data-t="es" lang="es" hidden><b>Ve tu dinero con claridad.</b> Cuentas, presupuestos, inversiones, deudas y metas en un solo lugar tranquilo.</p>
-              <p data-t="fr" lang="fr" hidden><b>Voyez votre argent clairement.</b> Comptes, budgets, investissements, dettes et objectifs réunis dans un espace serein.</p>
-            </div>
-          </div>
-        </div></article>
-        <article class="tour-panel" id="demo" role="tabpanel" aria-labelledby="tab-demo"><div class="row flip">
-          <div class="text"><h3>Look around before you add a thing.</h3><p>Explore Demo opens Selnora with sample data already filled in, so you can try it before entering anything of your own.</p><ul><li>No account or personal details needed</li><li>Sample accounts, budgets, goals and investments</li><li>Leave the demo whenever you like</li></ul></div>
-          <figure class="pic"><div class="shot phone slim"><img src="img/iphone-welcome.webp?v=b16" width="880" height="1912" alt="Selnora welcome screen on an iPhone with Sign in with Apple and Explore Demo buttons"></div><figcaption>Real Selnora Finance screen</figcaption></figure>
-        </div></article>
-        <article class="tour-panel" id="assistant" role="tabpanel" aria-labelledby="tab-assistant"><div class="row flip">
-          <div class="text"><span class="soon">Coming soon</span><h3>An assistant for your money.</h3><p>We're building an AI Assistant into Selnora, so you can ask about your money in plain words. It isn't available yet, but Explore Demo has a scripted preview.</p><ul><li>Three sample questions, on spending, cash flow and goals</li><li>The preview uses sample data and no AI</li><li>Everything else in Selnora works without it</li><li>We'll update our privacy policy before it's switched on</li></ul></div>
-          <figure class="pic"><div class="shot"><img src="img/assistant-demo.webp?v=b16" width="800" height="358" alt="Scripted demo conversation: asked where this month is over budget, Selnora answers with a small table showing Shopping and Dining Out ahead of pace by $455 in total"></div><figcaption>Real Selnora Finance screen · Scripted demo answer · Sample data</figcaption></figure>
-        </div></article>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="band" style="padding-top:0" id="more" aria-labelledby="doors-t"><div class="wrap"><h2 id="doors-t">Go a little deeper.</h2><p class="lede" style="margin-top:16px">Every topic, on an iPad you can explore.</p><div class="opt panels"><article class="panel p-everyday"><h3>Everyday money</h3><p>Know where you stand today, and what next month looks like.</p><ul><li><a href="features-accounts.html">Accounts &amp; net worth</a></li><li><a href="features-budgets.html">Budgets</a></li><li><a href="features-cash-flow.html">Cash flow &amp; bills</a></li></ul><div class="peek"><div class="tablet"><div class="glass"><img class="on" src="img/screen-budget.webp?v=b18" width="1800" height="1350" alt="" loading="lazy"></div></div></div></article><article class="panel p-bigger"><h3>The bigger picture</h3><p>Step back and see whether it’s all going the right way.</p><ul><li><a href="features-reports.html">Reports &amp; insights</a></li><li><a href="features-investments.html">Investments</a></li><li><a href="features-debt.html">Debt payoff</a></li><li><a href="features-goals.html">Goals &amp; savings</a></li></ul><div class="peek"><div class="tablet"><div class="glass"><img class="on" src="img/screen-reports.webp?v=b18" width="1800" height="1350" alt="" loading="lazy"></div></div></div></article><article class="panel p-setup"><h3>Set up your way</h3><p>Bring what you already have, and keep it yours.</p><ul><li><a href="features-import.html">Bring your data in</a></li><li><a href="features-currencies.html">Currencies &amp; languages</a></li><li><a href="features-backups.html">Backups &amp; privacy</a></li><li><a href="features-assistant.html">AI Assistant <i class="soon-dot">Coming soon</i></a></li></ul><div class="peek"><div class="tablet"><div class="glass"><img class="on" src="img/screen-transactions.webp?v=b18" width="1800" height="1350" alt="" loading="lazy"></div></div></div></article></div></div></section>
 
 <section class="band" style="padding-top:0" aria-labelledby="more-title">
   <div class="wrap gal-head">
     <h2 id="more-title">Every part of your money.</h2>
-    <div class="gal-btns"><button type="button" id="prev" aria-label="Previous screen">&larr;</button><button type="button" id="next" aria-label="Next screen">&rarr;</button></div>
   </div>
-  <div class="gallery" id="gallery" tabindex="0" aria-label="More Selnora screens">
-    <figure><div class="shot"><img src="img/mac-debt.webp?v=b14" width="1887" height="1050" alt="Debt page with a list of debts, a payoff simulator and credit card statements" loading="lazy"></div><figcaption><b>Debt.</b> Avalanche or snowball payoff, interest cost and your debt-free date. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-planner.webp?v=b14" width="1894" height="836" alt="Budget Planner with a monthly budget table and buttons for the Standard, Lean month, Holiday and Debt sprint templates" loading="lazy"></div><figcaption><b>Budget Planner.</b> Templates for lean months, holidays and debt sprints. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-money-flow.webp?v=b14" width="1908" height="1028" alt="Money Flow diagram from income to spending, savings and debt, above the cash flow timeline" loading="lazy"></div><figcaption><b>Money Flow.</b> See where each month's income went. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
+  <div class="wrap four">
     <figure><div class="shot"><img src="img/mac-light.webp?v=b14" width="1859" height="1001" alt="Selnora dashboard in the light theme, with financial health, account balances and category rings" loading="lazy"></div><figcaption><b>Light or dark.</b> The same dashboard in the light theme. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-investments.webp?v=b14" width="1889" height="1031" alt="Investments page with allocation, growth, contributions and holdings" loading="lazy"></div><figcaption><b>Investments.</b> Holdings, allocation and gains, with prices you enter. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-budget.webp?v=b14" width="1962" height="1016" alt="Budget performance chart by category beside the situation report, spending breakdown and activity feed" loading="lazy"></div><figcaption><b>Budget performance.</b> Every category against its budget and the month's pace. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-reports.webp?v=b16" width="1872" height="994" alt="Reports page with income, spending and savings rate by month, and buttons for PDF, CSV and Excel" loading="lazy"></div><figcaption><b>Reports.</b> Income, spending and savings by month, quarter or year. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-transactions.webp?v=b14" width="1903" height="946" alt="Credit card transactions with search, filters, categories, tags and a Scan receipt button" loading="lazy"></div><figcaption><b>Transactions.</b> Search, filter and tag every purchase. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-recurring.webp?v=b14" width="1897" height="782" alt="Recurring income, bills, renewals and debt payments beside planned spending" loading="lazy"></div><figcaption><b>Recurring and planned.</b> Bills, renewals and one-off costs that feed your forecast. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
+    <figure><div class="shot"><img src="img/mac-money-flow.webp?v=b14" width="1908" height="1028" alt="Money Flow diagram from income to spending, savings and debt, above the cash flow timeline" loading="lazy"></div><figcaption><b>Money Flow.</b> See where each month's income went. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
+    <figure><div class="shot"><img src="img/mac-planner.webp?v=b14" width="1894" height="836" alt="Budget Planner with a monthly budget table and buttons for the Standard, Lean month, Holiday and Debt sprint templates" loading="lazy"></div><figcaption><b>Budget Planner.</b> Templates for lean months, holidays and debt sprints. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
+    <figure><div class="shot"><img src="img/mac-debt.webp?v=b14" width="1887" height="1050" alt="Debt page with a list of debts, a payoff simulator and credit card statements" loading="lazy"></div><figcaption><b>Debt.</b> Avalanche or snowball payoff, interest cost and your debt-free date. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
   </div>
 </section>
 
@@ -270,65 +203,12 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 <footer>
   <div class="wrap">
     <div><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="171" height="38"><p>See your money clearly.</p><p class="origin">Forged in the Golden State.</p></div>
-    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="mailto:support@selnora.app">support@selnora.app</a></li></ul></div>
     <div class="legal"><span>© 2026 Selnora Finance. All rights reserved.</span><span>A planning tool, not financial advice.</span></div>
   </div>
 </footer>
 
-<script>
-{
-  const g = document.getElementById("gallery");
-  const step = (d) => { const f = g.querySelector("figure"); if (f) g.scrollBy({ left: d * (f.getBoundingClientRect().width + 20), behavior: "smooth" }); };
-  document.getElementById("prev").addEventListener("click", () => step(-1));
-  document.getElementById("next").addEventListener("click", () => step(1));
-  g.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } });
-}
-/* feature tour: the highlight slides to the chosen tab and the panels glide past each other in the same spot.
-   Without JavaScript every panel stays visible, one under the other. */
-{
-  const tour = document.getElementById("tour"), list = tour.querySelector(".tour-tabs"), stage = tour.querySelector(".tour-stage"), pill = tour.querySelector(".tour-pill");
-  const tabs = [...list.querySelectorAll("[role=tab]")], panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
-  const phone = matchMedia("(max-width:760px)");
-  let at = 0;
-  const fit = () => {
-    const t = tabs[at];
-    pill.style.width = t.offsetWidth + "px"; pill.style.transform = `translateX(${t.offsetLeft}px)`;
-    stage.style.height = phone.matches ? panels[at].offsetHeight + "px" : "";
-  };
-  const show = (i, focus) => {
-    at = (i + tabs.length) % tabs.length;
-    tabs.forEach((t, k) => { t.setAttribute("aria-selected", k === at); t.tabIndex = k === at ? 0 : -1; });
-    panels.forEach((p, k) => { p.classList.toggle("before", k < at); p.classList.toggle("after", k > at); p.inert = k !== at; });
-    fit();
-    const t = tabs[at]; list.scrollTo({ left: t.offsetLeft - (list.clientWidth - t.offsetWidth) / 2, behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "instant" : "smooth" });
-    if (focus) t.focus({ preventScroll: true });
-  };
-  tabs.forEach((t, i) => t.addEventListener("click", () => show(i)));
-  list.addEventListener("keydown", (e) => {
-    const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: tabs.length - 1 }[e.key];
-    if (to !== undefined) { e.preventDefault(); show(to, true); }
-  });
-  /* swipe sideways on a phone */
-  let x = 0, y = 0;
-  stage.addEventListener("touchstart", (e) => { x = e.touches[0].clientX; y = e.touches[0].clientY; }, { passive: true });
-  stage.addEventListener("touchend", (e) => {
-    const dx = e.changedTouches[0].clientX - x, dy = e.changedTouches[0].clientY - y, to = at + (dx < 0 ? 1 : -1);
-    if (Math.abs(dx) > 50 && Math.abs(dx) > 2 * Math.abs(dy) && to >= 0 && to < tabs.length) show(to);
-  }, { passive: true });
-  const fromHash = () => { const i = panels.findIndex((p) => "#" + p.id === location.hash); if (i > -1) { show(i); tour.scrollIntoView({ block: "start" }); } };
-  tour.classList.add("ready"); show(0);
-  requestAnimationFrame(() => requestAnimationFrame(() => tour.classList.add("moving")));
-  new ResizeObserver(fit).observe(list); panels.forEach((p) => new ResizeObserver(fit).observe(p));
-  document.fonts?.ready.then(fit);
-  fromHash(); addEventListener("hashchange", fromHash);
 
-  const lang = document.getElementById("lang-demo"), lb = [...lang.querySelectorAll("button")];
-  lb.forEach((b) => b.addEventListener("click", () => {
-    lb.forEach((o) => o.setAttribute("aria-pressed", o === b));
-    lang.querySelectorAll("[data-t]").forEach((p) => { p.hidden = p.dataset.t !== b.dataset.l; });
-  }));
-}
-</script>
 </body>
 </html>

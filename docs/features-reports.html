@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports and insights in Selnora</title>
+<meta name="description" content="Income, spending and savings reports by month, quarter or year in Selnora Finance, with PDF, CSV and Excel exports.">
+<meta name="theme-color" content="#07090b">
+<link rel="canonical" href="https://selnora.app/features-reports.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Selnora Finance">
+<meta property="og:url" content="https://selnora.app/features-reports.html">
+<meta property="og:title" content="Reports and insights in Selnora">
+<meta property="og:description" content="Income, spending and savings reports by month, quarter or year in Selnora Finance, with PDF, CSV and Excel exports.">
+<meta property="og:image" content="https://selnora.app/img/og-image.png?v=b14">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
+<link rel="stylesheet" href="styles.css?v=b18">
+<link rel="stylesheet" href="features.css?v=b18">
+<script src="features.js?v=b18" defer></script>
+<script>
+/* a refresh starts at the top of the page; going back returns to where you were */
+(() => { const n = performance.getEntriesByType("navigation")[0];
+  if (n && n.type === "reload") { history.scrollRestoration = "manual"; if (location.hash) history.replaceState(null, "", location.pathname + location.search); addEventListener("load", () => { scrollTo({ top: 0, behavior: "instant" }); history.scrollRestoration = "auto"; }); scrollTo(0, 0); } })();
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Selnora Finance home"><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="162" height="36"></a>
+    <ul>
+      <li><a href="features.html" aria-current="page">Features</a></li>
+      <li><a href="./#privacy">Privacy</a></li>
+      <li><a href="./#faq">FAQ</a></li>
+      <li><a href="support.html">Support</a></li>
+    </ul>
+    <a class="btn primary" href="./#waitlist">Join the list</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap crumbs"><a href="features.html">Features</a><span aria-hidden="true">/</span>Reports &amp; insights</div>
+<section class="lead"><div class="wrap">
+  <a class="in" href="features.html#bigger">The bigger picture</a>
+  <h1>See where the year went.</h1>
+  <p class="lede">Income, spending and savings by month, by quarter or for the whole year. Then build the report you actually need.</p>
+  <a class="btn primary" href="./#waitlist">Join the waiting list</a>
+</div></section>
+<section class="wrap big"><figure class="stage"><div class="tablet" style="view-transition-name:device"><div class="glass"><img class=on data-name="reports" src="img/screen-reports.webp?v=b18" width="1800" height="1350" alt="Reports with income, spending and savings rate for twelve months, as a chart and a table"><img data-name="builder" src="img/screen-builder.webp?v=b18" width="1800" height="1350" alt="Report Builder with a ring chart of spending by category over 90 days" loading=lazy></div></div><figcaption>Real Selnora Finance screen · Sample data</figcaption></figure>
+  <div class="looks" role="group" aria-label="Look closer at the screen"><button type="button" aria-pressed="true" data-show="reports" data-z="" data-t="Twelve months of income and spending, with your savings rate drawn across them.">The whole screen</button><button type="button" aria-pressed="false" data-show="reports" data-z="36,50,1.35" data-t="The latest closed month first: what came in and what you kept.">The headline</button><button type="button" aria-pressed="false" data-show="reports" data-z="33,78,1.5" data-t="Each month’s income beside its spending.">Month by month</button><button type="button" aria-pressed="false" data-show="builder" data-z="" data-t="Drag in fields such as category, merchant or tag, or just tap them.">Your own report</button><button type="button" aria-pressed="false" data-show="builder" data-z="45,95,1.1" data-t="See which categories came in under, and which went over.">Against your budget</button></div><p class="told" aria-live="polite">Twelve months of income and spending, with your savings rate drawn across them.</p>
+</section>
+<section class="band"><div class="wrap life"><div><h2>What happened in March?</h2><p>One bar stands out. Income nearly doubled, yet spending barely moved, so the extra went into savings. That’s hard to spot by scrolling through a list of transactions.</p><p class="try">Tap a bar to read it, or group the months together.</p></div>
+<div class="board"><div class="seg" role="group" aria-label="Group by"><button type="button" aria-pressed="true" data-n="1">Month</button><button type="button" aria-pressed="false" data-n="3">Quarter</button><button type="button" aria-pressed="false" data-n="12">Year</button></div><div class="chart"></div><p class="when" style="margin-top:18px;color:var(--ink);font-weight:700;font-size:19px">Mar 2026</p><dl class="read"><div><dt class="k">Income</dt><dd>$19,995</dd></div><div><dt class="k o">Spending</dt><dd>$8,090</dd></div><div><dt>Saved</dt><dd>$11,905</dd></div><div><dt>Savings rate</dt><dd>59.5%</dd></div></dl><small>The figures come from the sample household in Explore Demo.</small></div></div></section>
+<section class="wrap"><div class="pocket pad"><div class="txt"><h2>Ask it your way.</h2><p>Spending by merchant? Income by quarter? Choose the fields, then see the answer as a chart or a table.</p><small>Real Selnora Finance screen · Sample data</small></div><div class="slab"><div class="tablet"><div class="glass"><img class=on data-name="builder" src="img/screen-builder.webp?v=b18" width="1800" height="1350" alt="Report Builder with a ring chart of spending by category over 90 days" loading=lazy></div></div></div></div></section>
+<section class="band"><div class="wrap cando"><h2>What you can do.</h2><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Choose the period</b>Monthly, quarterly, annual or your own dates.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Compare with your budget</b>See which categories went over, and by how much.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Build your own</b>Group by month, category, merchant, account or tag.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Hand it over</b>Export to PDF, CSV or Excel for your accountant or your own spreadsheet.</div></li></ul></div></section>
+<section class="band" style="padding-top:0"><div class="wrap cando"><h2>Common questions</h2><div class="faq"><details><summary>Why isn’t this month in the report?</summary><p>Period reports use closed months only, so a half-finished month doesn’t skew your averages. Your dashboard shows the month so far.</p></details><details><summary>Which files can I export?</summary><p>PDF, CSV and Excel.</p></details><details><summary>Can I try it with sample data?</summary><p>Yes. Explore Demo in the app opens with twelve months already filled in, and you don’t need an account.</p></details></div></div></section>
+<section class="band next" style="padding-top:0"><div class="wrap"><h2>Keep exploring</h2>
+  <a class="onward" href="features-accounts.html"><div class="txt"><h3>Accounts &amp; net worth</h3><p>The balances behind every report, in one place.</p><span>Open this topic →</span></div><div class="slab"><div class="tablet"><div class="glass"><img class=on data-name="accounts" src="img/screen-accounts.webp?v=b18" width="1800" height="1350" alt="" loading=lazy></div></div></div></a>
+  <div class="others"><a href="features-budgets.html">Budgets</a><a href="features-cash-flow.html">Cash flow &amp; bills</a><a href="features-investments.html">Investments</a><a href="features-debt.html">Debt payoff</a><a href="features-goals.html">Goals &amp; savings</a><a href="features-import.html">Bring your data in</a><a href="features-currencies.html">Currencies &amp; languages</a><a href="features-backups.html">Backups &amp; privacy</a><a href="features-assistant.html">AI Assistant</a></div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="171" height="38"><p>See your money clearly.</p><p class="origin">Forged in the Golden State.</p></div>
+    <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="./#privacy">Privacy</a></li><li><a href="./#faq">FAQ</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="mailto:support@selnora.app">support@selnora.app</a></li></ul></div>
+    <div class="legal"><span>© 2026 Selnora Finance. All rights reserved.</span><span>A planning tool, not financial advice.</span></div>
+  </div>
+</footer>
+</body>
+</html>
