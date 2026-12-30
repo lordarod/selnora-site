@@ -10,25 +10,30 @@
     const on = i.dataset.name === name; i.classList.toggle("on", on); if (on) zoom(i, z);
   });
 
-  /* the close-up you open grows into the iPad on the next page, and back again */
-  const carry = (url) => {
-    if (!url) return; const file = new URL(url).pathname.split("/").pop();
-    const t = $$(".tile").find((a) => a.getAttribute("href") === file); if (t) t.querySelector(".crop").style.viewTransitionName = "device";
-  };
-  if (document.querySelector(".tile")) {
-    addEventListener("pageswap", (e) => { if (e.viewTransition) carry(e.activation?.entry?.url); });
-    addEventListener("pagereveal", (e) => { $$(".crop").forEach((t) => { t.style.viewTransitionName = ""; }); if (e.viewTransition) carry(window.navigation?.activation?.from?.url); });
-  }
-  /* keep the current topic in view when the bar has to scroll */
-  const here = document.querySelector(".topicbar [aria-current]");
-  if (here) { const u = here.closest("ul"); u.scrollLeft = here.offsetLeft - (u.clientWidth - here.offsetWidth) / 2; }
-
-  /* topic page: look closer at one part of the screen */
-  $$(".looks").forEach((l) => {
-    const stage = document.querySelector(".big .stage"), b = $$("button", l);
-    show(stage, b[0].dataset.show, b[0].dataset.z);
-    b.forEach((o) => o.addEventListener("click", () => { b.forEach((k) => k.setAttribute("aria-pressed", k === o)); show(stage, o.dataset.show, o.dataset.z); }));
+  /* the poster you open grows into the top of the next page, and shrinks back when you return */
+  const field = document.querySelector(".cover");
+  const name = (el, a, b) => { if (el) { el.style.viewTransitionName = a; el.querySelector(".art").style.viewTransitionName = b; } };
+  const find = (url) => { const f = url && new URL(url).pathname.split("/").pop(); return $$(".poster").find((a) => a.getAttribute("href") === f); };
+  let from = null;
+  addEventListener("click", (e) => { from = e.target.closest?.(".poster"); }, true);
+  addEventListener("pageswap", (e) => {
+    if (!e.viewTransition) return; const p = field ? from : find(e.activation?.entry?.url);
+    if (p) { name(field, "none", "none"); name(p, "field", "art"); }
   });
+  addEventListener("pagereveal", (e) => {
+    $$(".poster").forEach((p) => name(p, "", "")); name(field, "", "");
+    if (!e.viewTransition || field) return; const p = find(window.navigation?.activation?.from?.url);
+    if (p) { name(p, "field", "art"); e.viewTransition.finished.finally(() => name(p, "", "")); }
+  });
+
+  /* the iPad follows the step you are reading */
+  const steps = $$(".steps article"), stage = document.querySelector(".hold .stage");
+  if (steps.length) {
+    const go = (s) => { steps.forEach((o) => o.classList.toggle("on", o === s)); show(stage, s.dataset.show, s.dataset.z); };
+    const small = matchMedia("(max-width:860px)"); let now = null;
+    const look = () => { const y = innerHeight * (small.matches ? .74 : .52); const s = steps.findLast((o) => o.getBoundingClientRect().top <= y) || steps[0]; if (s !== now) go(now = s); };
+    addEventListener("scroll", look, { passive: true }); addEventListener("resize", look); look();
+  }
 
   const usd = (n) => (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString("en-US");
   /* reports: the sample household's twelve months, by month, quarter or year */
