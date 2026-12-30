@@ -97,33 +97,56 @@ p{margin:0}
 .row.wide .text h2{grid-column:1/-1}
 .row.wide .text ul{margin:0}
 .row .shot{justify-self:center;width:100%}
-.row ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
-.row li{padding-left:26px;position:relative;color:var(--dim)}
-.row li::before{content:"";position:absolute;left:2px;top:.62em;width:12px;height:6px;border-left:2px solid var(--mint);border-bottom:2px solid var(--mint);transform:rotate(-45deg)}
+.row .text ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.row .text li{padding-left:26px;position:relative;color:var(--dim)}
+.row .text li::before{content:"";position:absolute;left:2px;top:.62em;width:12px;height:6px;border-left:2px solid var(--mint);border-bottom:2px solid var(--mint);transform:rotate(-45deg)}
 .shot{border:1px solid var(--line2);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 30px 80px rgba(0,0,0,.5)}
 .shot.phone{max-width:300px;margin:0 auto;border-radius:36px;border:7px solid #1a1f24}
 @media(max-width:760px){.row,.row.flip{grid-template-columns:minmax(0,1fr)}.row.flip .text{order:0}.row.wide .text{grid-template-columns:minmax(0,1fr)}}
 
-/* gallery */
-/* gallery lines up with the page column at every width, and centres its items on wide screens */
-.gallery{--edge:calc(max(0px,(100vw - var(--maxw)) / 2) + var(--gut));display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,760px);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px var(--edge) 18px;scroll-padding-inline:var(--edge);scrollbar-width:thin}
-/* Mac screens are cropped to different heights; the empty edge matches the app background */
-.gallery .shot{aspect-ratio:13/7;background:#04070a}
-.gallery .shot img{width:100%;height:100%;object-fit:contain}
-/* wide and ultrawide screens: four fit across, so show them as centred rows with no scrolling or arrows */
-@media(min-width:2200px){
-.gallery{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible;max-width:3300px;margin:0 auto;padding:8px var(--gut) 18px;gap:28px;scroll-snap-type:none}
-.gal-head.wrap{max-width:3300px}
-.gallery figcaption{font-size:16px}
-.gal-head .gal-btns{display:none}
+/* feature explorer: a menu of features above one open panel; on phones each panel opens under its button */
+.explore{margin-top:36px}
+.explore.ready{border:1px solid var(--line2);border-radius:18px;overflow:hidden;background:var(--panel)}
+.ex-menu{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ex-group{padding:22px 14px 16px;border-left:1px solid var(--line)}
+.ex-group:first-child{border-left:0}
+.ex-group>h3{font-size:14px;font-weight:600;letter-spacing:0;color:var(--mute);padding:0 12px;margin-bottom:8px}
+.ex-group>ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.ex-group>ul>li>button{width:100%;min-height:44px;padding:0 12px;border:0;border-radius:10px;background:none;color:var(--dim);font:600 16px/1.3 Manrope,system-ui,sans-serif;text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;transition:background .15s,color .15s}
+.ex-group>ul>li>button:hover{background:var(--panel2);color:var(--ink)}
+.ready .ex-group>ul>li>button[aria-expanded=true]{background:var(--mint);color:#04120d}
+.ex-panel{padding:clamp(24px,3vw,44px)}
+.ex-panel[hidden]{display:none}
+.explore:not(.ready) .ex-menu{display:none}
+.ready .ex-stage{border-top:1px solid var(--line2);background:var(--bg)}
+.ex-panel .text h3{font-size:clamp(25px,2.5vw,34px);line-height:1.12}
+.ex-panel.row.wide .text h3{grid-column:1/-1}
+.ex-panel .shot{box-shadow:none}
+.ex-panel .shot.phone{max-height:440px}
+.steps{list-style:none;margin:0;padding:0;border-block:1px solid var(--line)}
+.row ol.steps li{padding:20px 0;display:flex;gap:20px;color:var(--dim)}
+.row ol.steps li+li{border-top:1px solid var(--line)}
+.steps .num{color:var(--mint);font-size:16px;line-height:1.6}
+.steps h4{margin:0 0 2px;font-size:18px;font-weight:600;color:var(--ink)}
+.lang{border:1px solid var(--line2);border-radius:16px;background:var(--panel);padding:28px;display:grid;gap:22px}
+.lang-btns{display:flex;flex-wrap:wrap;gap:8px}
+.lang-btns button{min-height:44px;padding:0 18px;border-radius:12px;border:1px solid var(--line2);background:none;color:var(--ink);font:600 15px Manrope,system-ui,sans-serif;cursor:pointer}
+.lang-btns button:hover{border-color:var(--mint)}
+.lang-btns button[aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+.lang p{color:var(--dim);min-height:7.6em}
+.lang p b{display:block;color:var(--ink);font-size:24px;line-height:1.25;margin-bottom:8px}
+@media(min-width:761px){.ready .ex-panel{min-height:480px;align-content:center}}
+@media(min-width:761px) and (max-width:1000px){.ex-menu{grid-template-columns:repeat(2,minmax(0,1fr))}.ex-group:nth-child(3){border-left:0}.ex-group:nth-child(n+3){border-top:1px solid var(--line)}.ex-panel.row{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+.ex-menu{grid-template-columns:minmax(0,1fr)}
+.ex-group{border-left:0;padding:20px 8px 10px}
+.ex-group+.ex-group{border-top:1px solid var(--line)}
+.ex-group>ul>li>button{min-height:48px}
+.ex-group>ul>li>button::after{content:"+";font-size:22px;font-weight:400;color:var(--mint)}
+.ex-group>ul>li>button[aria-expanded=true]::after{content:"\2013";color:inherit}
+.ready .ex-stage{display:none}
+.ex-panel{padding:20px 12px 28px}
 }
-.gallery figure{margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
-.gallery figcaption{color:var(--dim);font-size:15px}
-.gallery figcaption b{color:var(--ink);font-weight:600}
-.gal-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.gal-btns{display:flex;gap:8px}
-.gal-btns button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--panel);color:var(--ink);cursor:pointer;font-size:18px}
-.gal-btns button:hover{border-color:var(--mint)}
 
 /* feature grid */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:36px}
