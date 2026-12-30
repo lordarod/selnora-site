@@ -97,6 +97,9 @@ p{margin:0}
 .row.wide .text h2{grid-column:1/-1}
 .row.wide .text ul{margin:0}
 .row .shot{justify-self:center;width:100%}
+.pic{margin:0;width:100%}
+.pic .shot{margin-inline:auto}
+.pic figcaption{margin-top:12px;text-align:center;font-size:13px;color:var(--mute)}
 .row ul{margin:4px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
 .row li{padding-left:26px;position:relative;color:var(--dim)}
 .row li::before{content:"";position:absolute;left:2px;top:.62em;width:12px;height:6px;border-left:2px solid var(--mint);border-bottom:2px solid var(--mint);transform:rotate(-45deg)}
@@ -129,6 +132,12 @@ p{margin:0}
 .tour-panel .shot.compact{max-width:514px}
 .tour-panel .shot.slim{max-width:254px}
 .soon{align-self:flex-start;padding:5px 13px;border:1px solid var(--amber);border-radius:999px;color:var(--amber);font-size:14px;font-weight:600}
+/* a tab with text only: the steps sit side by side */
+.stepped .lede{margin-top:16px;text-wrap:pretty}
+.stepped .steps{margin-top:32px}
+.stepped .steps li{display:flex;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+@media(min-width:761px){.stepped .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line)}.stepped .steps li{padding:30px 28px;border-bottom:0;border-left:1px solid var(--line)}.stepped .steps li:first-child{padding-left:0;border-left:0}}
+.stepped .steps p{color:var(--dim);margin-top:4px}
 /* stand-in while a screenshot is on its way */
 .ph{display:grid;place-items:center;aspect-ratio:13/8;border-style:dashed;color:var(--mute);padding:24px;text-align:center}
 .tour-panel .shot.phone{max-height:460px}
@@ -169,6 +178,7 @@ p{margin:0}
 }
 .gallery figure{margin:0;scroll-snap-align:start;display:flex;flex-direction:column;gap:12px}
 .gallery figcaption{color:var(--dim);font-size:15px}
+.gallery figcaption small{display:block;margin-top:4px;font-size:13px;color:var(--mute)}
 .gallery figcaption b{color:var(--ink);font-weight:600}
 .gal-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
 .gal-btns{display:flex;gap:8px}
