@@ -135,6 +135,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         <button type="button" role="tab" id="tab-currencies" aria-controls="currencies" aria-selected="false">Currencies</button>
         <button type="button" role="tab" id="tab-languages" aria-controls="languages" aria-selected="false">Languages</button>
         <button type="button" role="tab" id="tab-demo" aria-controls="demo" aria-selected="false">Explore Demo</button>
+        <button type="button" role="tab" id="tab-assistant" aria-controls="assistant" aria-selected="false">AI Assistant</button>
       </div>
       <div class="tour-stage">
         <article class="tour-panel" id="reports" role="tabpanel" aria-labelledby="tab-reports"><div class="row flip">
@@ -153,13 +154,13 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
           <div class="shot compact"><img src="img/backup-lock.webp?v=b16" width="512" height="358" alt="Backup screen with Lock with a password switched on, two password boxes and a reminder to write the password down"></div>
         </div></article>
         <article class="tour-panel" id="apple-pay" role="tabpanel" aria-labelledby="tab-apple-pay"><div class="row flip">
-          <div class="text"><h3>Pay, and it logs itself.</h3><p>Set up a shortcut once, and your Apple Pay purchases go to Selnora for you.</p>
-            <ol class="steps"><li><span class="num">1</span><div><h4>Set it up</h4><p>Create the automation in Apple's Shortcuts app. You can turn it off there at any time.</p></div></li><li><span class="num">2</span><div><h4>Pay as usual</h4><p>Use Apple Pay the way you always do.</p></div></li><li><span class="num">3</span><div><h4>See it in Selnora</h4><p>The shortcut passes the purchase to the app.</p></div></li></ol></div>
-          <div class="shot ph" data-needs="apple-pay">Your Apple Pay shortcut screenshot goes here</div>
+          <div class="text"><h3>Pay, and it logs itself.</h3><p>Set up a shortcut once on your iPhone, and Selnora logs each Apple Pay purchase, on any card in Wallet.</p>
+            <ol class="steps"><li><span class="num">1</span><div><h4>Set it up</h4><p>Follow five steps in Apple's Shortcuts app. You can turn it off there at any time.</p></div></li><li><span class="num">2</span><div><h4>Pay as usual</h4><p>Use Apple Pay the way you always do.</p></div></li><li><span class="num">3</span><div><h4>See it in Selnora</h4><p>Each purchase appears as pending. Your bank's copy replaces it when you import the statement.</p></div></li></ol></div>
+          <div class="shot"><img src="img/apple-pay-steps.webp?v=b16" width="1101" height="794" alt="Selnora's five steps for setting up the Apple Pay automation in the Shortcuts app"></div>
         </div></article>
         <article class="tour-panel" id="currencies" role="tabpanel" aria-labelledby="tab-currencies"><div class="row flip">
-          <div class="text"><h3>Spend in one currency, track in another.</h3><p>Choose your currency from the bar at the top of the app. Receipts in other currencies are converted for you.</p><ul><li>Daily exchange rates from the European Central Bank</li><li>Updated once per working day</li></ul></div>
-          <div class="shot"><img src="img/top-bar-phone.webp?v=b16" width="880" height="460" alt="The top of Selnora on an iPhone in Explore Demo, with buttons for currency, theme and language"></div>
+          <div class="text"><h3>See it all in your currency.</h3><p>Choose from eight currencies at the top of the app. Selnora stores your amounts in US dollars and shows them in the one you pick.</p><ul><li>US, Canadian and Australian dollars, euros, pounds, Mexican pesos, yen and Swiss francs</li><li>Daily reference rates from the European Central Bank, for information only</li><li>Receipts in other currencies are converted for you</li></ul></div>
+          <div class="shot phone"><img src="img/iphone-currency.webp?v=b16" width="880" height="1912" alt="Display currency menu open over the Selnora dashboard on an iPhone, with US dollar selected and daily rates for seven other currencies"></div>
         </div></article>
         <article class="tour-panel" id="languages" role="tabpanel" aria-labelledby="tab-languages"><div class="row">
           <div class="text"><h3>Switch languages on the fly.</h3><p>Selnora speaks English, Spanish and French. Change it from the bar at the top of the app. Tap a language to see these lines change.</p></div>
@@ -173,8 +174,12 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
           </div>
         </div></article>
         <article class="tour-panel" id="demo" role="tabpanel" aria-labelledby="tab-demo"><div class="row flip">
-          <div class="text"><h3>Look around before you add a thing.</h3><p>Explore Demo opens Selnora with sample data already filled in, so you can try it before entering anything of your own.</p><ul><li>Sample accounts, budgets, goals and investments</li><li>Leave the demo whenever you like</li></ul></div>
-          <div class="shot phone"><img src="img/iphone-dashboard.webp?v=b14" width="880" height="1912" alt="Selnora on an iPhone in Explore Demo, with sample balances and a Leave demo button"></div>
+          <div class="text"><h3>Look around before you add a thing.</h3><p>Explore Demo opens Selnora with sample data already filled in, so you can try it before entering anything of your own.</p><ul><li>No account or personal details needed</li><li>Sample accounts, budgets, goals and investments</li><li>Leave the demo whenever you like</li></ul></div>
+          <div class="shot phone slim"><img src="img/iphone-welcome.webp?v=b16" width="880" height="1912" alt="Selnora welcome screen on an iPhone with Sign in with Apple and Explore Demo buttons"></div>
+        </div></article>
+        <article class="tour-panel" id="assistant" role="tabpanel" aria-labelledby="tab-assistant"><div class="row flip">
+          <div class="text"><span class="soon">Coming soon</span><h3>An assistant for your money.</h3><p>We're building an AI Assistant into Selnora. It isn't available yet, and we'll tell you what it can do before it arrives.</p><ul><li>Everything else in Selnora works without it</li><li>We'll update our privacy policy before it's switched on</li></ul></div>
+          <div class="shot ph" data-needs="assistant">Your AI Assistant screenshot goes here</div>
         </div></article>
       </div>
     </div>
@@ -235,10 +240,11 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       <details><summary>Which devices does Selnora run on?</summary><p>Mac, iPad and iPhone.</p></details>
       <details><summary>Can I get it now?</summary><p>Not yet. Selnora is in beta testing and isn't on the App Store. Join the waiting list below and we'll email you the release date.</p></details>
       <details><summary>How much will it cost?</summary><p>We haven't set a price yet. We'll announce it before launch.</p></details>
-      <details><summary>Do I need an account?</summary><p>You sign in with your Apple Account, so there's no new password. Explore Demo lets you look around with sample data.</p></details>
+      <details><summary>Do I need an account?</summary><p>You sign in with your Apple Account, so there's no new password. You don't need an account for Explore Demo, which lets you look around with sample data.</p></details>
       <details><summary>Where is my data stored?</summary><p>Your financial records are on your devices and in your own iCloud. We can't read them there, and our database doesn't store them. The <a href="privacy.html">privacy policy</a> has the details, including how to delete it.</p></details>
       <details><summary>Does Selnora connect to my bank?</summary><p>No. You add transactions by hand, import a statement, scan a receipt, or set up an Apple Pay shortcut.</p></details>
       <details><summary>Can I bring my transactions from another app?</summary><p>Yes, if it can export a CSV file. Spending needs to be negative, or money out and money in need their own columns.</p></details>
+      <details><summary>Does Selnora use AI?</summary><p>Not yet. An AI Assistant is coming later, and we'll update the privacy policy before it's switched on. Receipt scanning already works on your device without it.</p></details>
       <details><summary>Are investment prices updated for me?</summary><p>No. You enter prices yourself, and Selnora works out your gains and allocation from them.</p></details>
       <details><summary>Is Selnora financial advice?</summary><p>No. Selnora is a planning tool. It isn't a bank, broker or adviser, and nothing in it is financial advice.</p></details>
     </div>
