@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Debt payoff in Selnora</title>
+<meta name="description" content="Compare avalanche and snowball payoff plans in Selnora Finance and see your debt-free date.">
+<meta name="theme-color" content="#07090b">
+<link rel="canonical" href="https://selnora.app/features-debt.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Selnora Finance">
+<meta property="og:url" content="https://selnora.app/features-debt.html">
+<meta property="og:title" content="Debt payoff in Selnora">
+<meta property="og:description" content="Compare avalanche and snowball payoff plans in Selnora Finance and see your debt-free date.">
+<meta property="og:image" content="https://selnora.app/img/og-image.png?v=b14">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
+<link rel="stylesheet" href="styles.css?v=b18">
+<link rel="stylesheet" href="features.css?v=b18">
+<script src="features.js?v=b18" defer></script>
+<script>
+/* a refresh starts at the top of the page; going back returns to where you were */
+(() => { const n = performance.getEntriesByType("navigation")[0];
+  if (n && n.type === "reload") { history.scrollRestoration = "manual"; if (location.hash) history.replaceState(null, "", location.pathname + location.search); addEventListener("load", () => { scrollTo({ top: 0, behavior: "instant" }); history.scrollRestoration = "auto"; }); scrollTo(0, 0); } })();
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Selnora Finance home"><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="162" height="36"></a>
+    <ul>
+      <li><a href="features.html" aria-current="page">Features</a></li>
+      <li><a href="./#privacy">Privacy</a></li>
+      <li><a href="./#faq">FAQ</a></li>
+      <li><a href="support.html">Support</a></li>
+    </ul>
+    <a class="btn primary" href="./#waitlist">Join the list</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap crumbs"><a href="features.html">Features</a><span aria-hidden="true">/</span>Debt payoff</div>
+<section class="lead"><div class="wrap">
+  <a class="in" href="features.html#bigger">The bigger picture</a>
+  <h1>Put a date on debt-free.</h1>
+  <p class="lede">Line up every card and loan, choose a payoff plan, and see the month it ends.</p>
+  <a class="btn primary" href="./#waitlist">Join the waiting list</a>
+</div></section>
+<section class="wrap big"><figure class="stage"><div class="tablet" style="view-transition-name:device"><div class="glass"><img class=on data-name="debt" src="img/screen-debt.webp?v=b18" width="1800" height="1350" alt="Debt page with a list of debts and a payoff simulator"><img data-name="payoff" src="img/screen-payoff.webp?v=b18" width="1800" height="1350" alt="Payoff simulator comparing minimum payments, avalanche and snowball" loading=lazy><img data-name="cards" src="img/screen-cards.webp?v=b18" width="1800" height="1350" alt="Card spending by category above a list of card transactions" loading=lazy></div></div><figcaption>Real Selnora Finance screen · Sample data</figcaption></figure>
+  <div class="looks" role="group" aria-label="Look closer at the screen"><button type="button" aria-pressed="true" data-show="debt" data-z="" data-t="Your debts and your payoff plan on one page.">The whole screen</button><button type="button" aria-pressed="false" data-show="debt" data-z="30,62,1.65" data-t="Every card and loan in one list, with what’s left on each.">Every debt</button><button type="button" aria-pressed="false" data-show="payoff" data-z="40,58,1.25" data-t="Minimum payments, avalanche and snowball, side by side.">Compare plans</button><button type="button" aria-pressed="false" data-show="cards" data-z="30,27,1.65" data-t="What’s been going on the cards, by category.">Card spending</button></div><p class="told" aria-live="polite">Your debts and your payoff plan on one page.</p>
+</section>
+<section class="band"><div class="wrap life"><div><h2>What does an extra $150 really do?</h2><p>Take an $8,000 balance at 19% interest, with a $200 monthly payment. A little extra each month does more than most people expect.</p><p class=try>Drag to change the extra payment.</p></div><div class="board" data-tool="debt"><div class="big-n">Paid off in<output aria-live="polite">2 years 5 months</output></div><label class="slide"><span class="row2">Extra each month<output>+$150</output></span><input type="range" min="0" max="500" step="10" value="150"></label><div class="pair"><div class="good">Sooner by<b class="sooner">2 years 11 months</b></div><div class="good">Interest saved<b class="saved">$2,700</b></div></div><small>Illustration with made-up numbers. Assumes a fixed rate and no new charges.</small></div></div></section>
+
+<section class="band"><div class="wrap cando"><h2>What you can do.</h2><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Pick avalanche or snowball</b>Highest rate first saves the most interest. Smallest balance first gets you an early win.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Test an extra payment</b>See the new payoff date before you commit.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>See the cost of interest</b>Know what waiting would add.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Import card statements</b>CSV or PDF, sorted by category.</div></li></ul></div></section>
+<section class="band" style="padding-top:0"><div class="wrap cando"><h2>Common questions</h2><div class="faq"><details><summary>Which plan is better?</summary><p>Avalanche usually costs less in interest. Snowball clears your smallest debt first, which some people find easier to stick with. Selnora shows both.</p></details><details><summary>Does Selnora make payments for me?</summary><p>No. It plans and tracks them. You pay through your bank or lender.</p></details></div></div></section>
+<section class="band next" style="padding-top:0"><div class="wrap"><h2>Keep exploring</h2>
+  <a class="onward" href="features-goals.html"><div class="txt"><h3>Goals &amp; savings</h3><p>Point the freed-up money somewhere good.</p><span>Open this topic →</span></div><div class="slab"><div class="tablet"><div class="glass"><img class=on data-name="goals" src="img/screen-goals.webp?v=b18" width="1800" height="1350" alt="" loading=lazy></div></div></div></a>
+  <div class="others"><a href="features-accounts.html">Accounts &amp; net worth</a><a href="features-budgets.html">Budgets</a><a href="features-cash-flow.html">Cash flow &amp; bills</a><a href="features-reports.html">Reports &amp; insights</a><a href="features-investments.html">Investments</a><a href="features-import.html">Bring your data in</a><a href="features-currencies.html">Currencies &amp; languages</a><a href="features-backups.html">Backups &amp; privacy</a><a href="features-assistant.html">AI Assistant</a></div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="171" height="38"><p>See your money clearly.</p><p class="origin">Forged in the Golden State.</p></div>
+    <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="./#privacy">Privacy</a></li><li><a href="./#faq">FAQ</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="mailto:support@selnora.app">support@selnora.app</a></li></ul></div>
+    <div class="legal"><span>© 2026 Selnora Finance. All rights reserved.</span><span>A planning tool, not financial advice.</span></div>
+  </div>
+</footer>
+</body>
+</html>

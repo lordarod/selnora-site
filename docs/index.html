@@ -24,21 +24,21 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
-<link rel="stylesheet" href="styles.css?v=b14">
+<link rel="stylesheet" href="styles.css?v=b18">
+<link rel="stylesheet" href="features.css?v=b18">
+<script src="features.js?v=b18" defer></script>
 <script>
-/* a refresh always starts at the top of the page; shared links to a section (#faq) still open there */
-if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+/* a refresh starts at the top of the page; going back returns to where you were */
 (() => { const n = performance.getEntriesByType("navigation")[0];
-  if (n && n.type === "reload") { if (location.hash) history.replaceState(null, "", location.pathname + location.search); addEventListener("load", () => scrollTo({ top: 0, behavior: "instant" })); scrollTo(0, 0); } })();
+  if (n && n.type === "reload") { history.scrollRestoration = "manual"; if (location.hash) history.replaceState(null, "", location.pathname + location.search); addEventListener("load", () => { scrollTo({ top: 0, behavior: "instant" }); history.scrollRestoration = "auto"; }); scrollTo(0, 0); } })();
 </script>
 </head>
 <body>
-
 <header class="nav">
   <div class="wrap">
     <a class="logo" href="./" aria-label="Selnora Finance home"><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="162" height="36"></a>
     <ul>
-      <li><a href="#features">Features</a></li>
+      <li><a href="features.html">Features</a></li>
       <li><a href="#privacy">Privacy</a></li>
       <li><a href="#faq">FAQ</a></li>
       <li><a href="support.html">Support</a></li>
@@ -56,7 +56,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         <p class="lede">Accounts, budgets, investments, debt and goals in one calm place, on Mac, iPad and iPhone, in sync through your iCloud.</p>
         <div class="ctas">
           <a class="btn primary" href="#waitlist">Join the waiting list</a>
-          <a class="btn ghost" href="#features">See what it does</a>
+          <a class="btn ghost" href="features.html">See what it does</a>
         </div>
         <p class="small muted">In beta testing. Coming to the App Store.</p>
       </div>
@@ -65,7 +65,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       <div class="mac"><div class="screen"><img src="img/mac-investments.webp?v=b14" width="1889" height="1031" alt="Selnora Investments on a Mac: portfolio value, allocation, growth over 24 months, contributions and a list of holdings"></div><div class="base"></div></div>
       <div class="ipad"><img src="img/ipad-dashboard.webp?v=b14" width="1400" height="972" alt="Selnora dashboard on an iPad: budget performance by category, situation report, spending breakdown and activity feed"></div>
       <div class="iphone"><img src="img/iphone-dashboard.webp?v=b14" width="880" height="1912" alt="Selnora dashboard on an iPhone"></div>
-      <p class="caption">Real screens from Explore Demo, with sample data.</p>
+      <p class="caption">Real Selnora Finance screens · Sample data</p>
     </div>
   </div>
 </section>
@@ -91,7 +91,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
           <li>Your low point, and a warning before you dip under your cash buffer</li>
         </ul>
       </div>
-      <div class="shot"><picture><source media="(max-width:760px)" srcset="img/cash-flow-chart.webp?v=b14"><img src="img/cash-flow.webp?v=b14" width="1839" height="465" alt="Cash flow timeline: forecast balance over 90 days with deposits, bills and a cash buffer line, beside a list of upcoming items" loading="lazy"></picture></div>
+      <figure class="pic"><div class="shot"><picture><source media="(max-width:760px)" srcset="img/cash-flow-chart.webp?v=b14"><img src="img/cash-flow.webp?v=b14" width="1839" height="465" alt="Cash flow timeline: forecast balance over 90 days with deposits, bills and a cash buffer line, beside a list of upcoming items" loading="lazy"></picture></div><figcaption>Real Selnora Finance screen · Sample data</figcaption></figure>
     </div>
 
     <div class="row flip">
@@ -104,7 +104,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
           <li>Your own categories, created from any transaction</li>
         </ul>
       </div>
-      <div class="shot phone"><img src="img/iphone-rings.webp?v=b14" width="880" height="1912" alt="Category rings on an iPhone: shopping is $12 over, with money left in transportation, food, entertainment and travel" loading="lazy"></div>
+      <figure class="pic"><div class="shot phone"><img src="img/iphone-rings.webp?v=b14" width="880" height="1912" alt="Category rings on an iPhone: shopping is $12 over, with money left in transportation, food, entertainment and travel" loading="lazy"></div><figcaption>Real Selnora Finance screen · Sample data</figcaption></figure>
     </div>
 
     <div class="row">
@@ -112,30 +112,28 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
         <h2>Snap a receipt. It fills itself in.</h2>
         <p>Take a photo or drop in a PDF. Selnora reads the merchant, total and date on your device, suggests the category you used last time, and keeps the receipt with the transaction.</p>
         <ul>
+          <li>Capture or upload receipts on iPhone, iPad and Mac</li>
           <li>Photos, HEIC and PDF invoices</li>
           <li>Other currencies converted at daily exchange rates</li>
           <li>You check the details before anything is saved</li>
         </ul>
       </div>
-      <div class="shot"><img src="img/receipt-form.webp?v=b14" width="856" height="379" alt="Scan a receipt: a sample grocery receipt beside the form filled in with Harvest Lane Market, $22.42, Nov 8, 2026 and the Food category" loading="lazy"></div>
+      <figure class="pic"><div class="shot"><img src="img/receipt-form.webp?v=b14" width="856" height="379" alt="Scan a receipt: a sample grocery receipt beside the form filled in with Harvest Lane Market, $22.42, Nov 8, 2026 and the Food category" loading="lazy"></div><figcaption>Real Selnora Finance screen · Sample data</figcaption></figure>
     </div>
   </div>
 </section>
 
+<section class="band" style="padding-top:0" id="more" aria-labelledby="doors-t"><div class="wrap"><h2 id="doors-t">Go a little deeper.</h2><p class="lede" style="margin-top:16px">Every topic, on an iPad you can explore.</p><div class="opt panels"><article class="panel p-everyday"><h3>Everyday money</h3><p>Know where you stand today, and what next month looks like.</p><ul><li><a href="features-accounts.html">Accounts &amp; net worth</a></li><li><a href="features-budgets.html">Budgets</a></li><li><a href="features-cash-flow.html">Cash flow &amp; bills</a></li></ul><div class="peek"><div class="tablet"><div class="glass"><img class="on" src="img/screen-budget.webp?v=b18" width="1800" height="1350" alt="" loading="lazy"></div></div></div></article><article class="panel p-bigger"><h3>The bigger picture</h3><p>Step back and see whether it’s all going the right way.</p><ul><li><a href="features-reports.html">Reports &amp; insights</a></li><li><a href="features-investments.html">Investments</a></li><li><a href="features-debt.html">Debt payoff</a></li><li><a href="features-goals.html">Goals &amp; savings</a></li></ul><div class="peek"><div class="tablet"><div class="glass"><img class="on" src="img/screen-reports.webp?v=b18" width="1800" height="1350" alt="" loading="lazy"></div></div></div></article><article class="panel p-setup"><h3>Set up your way</h3><p>Bring what you already have, and keep it yours.</p><ul><li><a href="features-import.html">Bring your data in</a></li><li><a href="features-currencies.html">Currencies &amp; languages</a></li><li><a href="features-backups.html">Backups &amp; privacy</a></li><li><a href="features-assistant.html">AI Assistant <i class="soon-dot">Coming soon</i></a></li></ul><div class="peek"><div class="tablet"><div class="glass"><img class="on" src="img/screen-transactions.webp?v=b18" width="1800" height="1350" alt="" loading="lazy"></div></div></div></article></div></div></section>
+
 <section class="band" style="padding-top:0" aria-labelledby="more-title">
   <div class="wrap gal-head">
     <h2 id="more-title">Every part of your money.</h2>
-    <div class="gal-btns"><button type="button" id="prev" aria-label="Previous screen">&larr;</button><button type="button" id="next" aria-label="Next screen">&rarr;</button></div>
   </div>
-  <div class="gallery" id="gallery" tabindex="0" aria-label="More Selnora screens">
-    <figure><div class="shot"><img src="img/mac-debt.webp?v=b14" width="1887" height="1050" alt="Debt page with a list of debts, a payoff simulator and credit card statements" loading="lazy"></div><figcaption><b>Debt.</b> Avalanche or snowball payoff, interest cost and your debt-free date.</figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-planner.webp?v=b14" width="1894" height="836" alt="Budget Planner with a monthly budget table and buttons for the Standard, Lean month, Holiday and Debt sprint templates" loading="lazy"></div><figcaption><b>Budget Planner.</b> Templates for lean months, holidays and debt sprints.</figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-money-flow.webp?v=b14" width="1908" height="1028" alt="Money Flow diagram from income to spending, savings and debt, above the cash flow timeline" loading="lazy"></div><figcaption><b>Money Flow.</b> See where each month's income went.</figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-light.webp?v=b14" width="1859" height="1001" alt="Selnora dashboard in the light theme, with financial health, account balances and category rings" loading="lazy"></div><figcaption><b>Light or dark.</b> The same dashboard in the light theme.</figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-investments.webp?v=b14" width="1889" height="1031" alt="Investments page with allocation, growth, contributions and holdings" loading="lazy"></div><figcaption><b>Investments.</b> Holdings, allocation and gains, with prices you enter.</figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-budget.webp?v=b14" width="1962" height="1016" alt="Budget performance chart by category beside the situation report, spending breakdown and activity feed" loading="lazy"></div><figcaption><b>Budget performance.</b> Every category against its budget and the month's pace.</figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-transactions.webp?v=b14" width="1903" height="946" alt="Credit card transactions with search, filters, categories, tags and a Scan receipt button" loading="lazy"></div><figcaption><b>Transactions.</b> Search, filter and tag every purchase.</figcaption></figure>
-    <figure><div class="shot"><img src="img/mac-recurring.webp?v=b14" width="1897" height="782" alt="Recurring income, bills, renewals and debt payments beside planned spending" loading="lazy"></div><figcaption><b>Recurring and planned.</b> Bills, renewals and one-off costs that feed your forecast.</figcaption></figure>
+  <div class="wrap four">
+    <figure><div class="shot"><img src="img/mac-light.webp?v=b14" width="1859" height="1001" alt="Selnora dashboard in the light theme, with financial health, account balances and category rings" loading="lazy"></div><figcaption><b>Light or dark.</b> The same dashboard in the light theme. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
+    <figure><div class="shot"><img src="img/mac-money-flow.webp?v=b14" width="1908" height="1028" alt="Money Flow diagram from income to spending, savings and debt, above the cash flow timeline" loading="lazy"></div><figcaption><b>Money Flow.</b> See where each month's income went. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
+    <figure><div class="shot"><img src="img/mac-planner.webp?v=b14" width="1894" height="836" alt="Budget Planner with a monthly budget table and buttons for the Standard, Lean month, Holiday and Debt sprint templates" loading="lazy"></div><figcaption><b>Budget Planner.</b> Templates for lean months, holidays and debt sprints. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
+    <figure><div class="shot"><img src="img/mac-debt.webp?v=b14" width="1887" height="1050" alt="Debt page with a list of debts, a payoff simulator and credit card statements" loading="lazy"></div><figcaption><b>Debt.</b> Avalanche or snowball payoff, interest cost and your debt-free date. <small>Real Selnora Finance screen · Sample data</small></figcaption></figure>
   </div>
 </section>
 
@@ -146,7 +144,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18M5 10V20M19 10v10M9 10v10M15 10v10M3 20h18M12 3l9 5H3z"/></svg><h3>Accounts and purchases</h3><p>Keep your accounts together. Add purchases by hand, import a statement, or set up an Apple Pay shortcut that logs them for you.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4zM4 9h16M9 9v11"/></svg><h3>Imports that just work</h3><p>Bank and card statements in CSV or PDF, broker activity exports, receipts and manual entry, with duplicates flagged and categories suggested.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><h3>Goals and savings</h3><p>Emergency fund, vacations, a house or your own goal types, with projections and a financial independence number.</p></div>
-      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg><h3>Reports and exports</h3><p>Period reports, category variance and PDF and Excel exports you can hand to an accountant.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg><h3>Reports and exports</h3><p>Period reports, your own custom reports, and PDF, CSV and Excel exports you can hand to an accountant.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M10.3 21a2 2 0 0 0 3.4 0"/></svg><h3>Alerts you set</h3><p>Create custom alerts for the things you want to keep an eye on.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><h3>Made for real life</h3><p>Hide amounts with one tap, light and dark themes, daily exchange rates, and a layout you arrange yourself.</p></div>
     </div>
@@ -162,6 +160,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     <dl>
       <div><dt>Sign in with Apple</dt><dd>No new password to remember. The app never asks for your name or email address.</dd></div>
       <div><dt>Synced through your iCloud</dt><dd>Your data follows you across your Mac, iPad and iPhone through your own iCloud.</dd></div>
+      <div><dt>Backups with a password</dt><dd>Export a backup file and keep it where you like. It's password-protected by default, and it can't be opened without the password.</dd></div>
       <div><dt>Yours to delete</dt><dd>Delete your account and data in Settings, or erase everything and start over. The <a href="privacy.html">privacy policy</a> explains both.</dd></div>
     </dl>
   </div>
@@ -174,9 +173,11 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
       <details><summary>Which devices does Selnora run on?</summary><p>Mac, iPad and iPhone.</p></details>
       <details><summary>Can I get it now?</summary><p>Not yet. Selnora is in beta testing and isn't on the App Store. Join the waiting list below and we'll email you the release date.</p></details>
       <details><summary>How much will it cost?</summary><p>We haven't set a price yet. We'll announce it before launch.</p></details>
-      <details><summary>Do I need an account?</summary><p>You sign in with your Apple Account, so there's no new password. Explore Demo lets you look around with sample data.</p></details>
+      <details><summary>Do I need an account?</summary><p>You sign in with your Apple Account, so there's no new password. You don't need an account for Explore Demo, which lets you look around with sample data.</p></details>
       <details><summary>Where is my data stored?</summary><p>Your financial records are on your devices and in your own iCloud. We can't read them there, and our database doesn't store them. The <a href="privacy.html">privacy policy</a> has the details, including how to delete it.</p></details>
       <details><summary>Does Selnora connect to my bank?</summary><p>No. You add transactions by hand, import a statement, scan a receipt, or set up an Apple Pay shortcut.</p></details>
+      <details><summary>Can I bring my transactions from another app?</summary><p>Yes, if it can export a CSV file. Spending needs to be negative, or money out and money in need their own columns.</p></details>
+      <details><summary>Does Selnora use AI?</summary><p>Not yet. An AI Assistant is coming later. The preview in Explore Demo is scripted and uses no AI. We'll update the privacy policy before it's switched on. Receipt scanning already works on your device without it.</p></details>
       <details><summary>Are investment prices updated for me?</summary><p>No. You enter prices yourself, and Selnora works out your gains and allocation from them.</p></details>
       <details><summary>Is Selnora financial advice?</summary><p>No. Selnora is a planning tool. It isn't a bank, broker or adviser, and nothing in it is financial advice.</p></details>
     </div>
@@ -202,20 +203,12 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 <footer>
   <div class="wrap">
     <div><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="171" height="38"><p>See your money clearly.</p><p class="origin">Forged in the Golden State.</p></div>
-    <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="#privacy">Privacy</a></li><li><a href="#faq">FAQ</a></li></ul></div>
     <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="mailto:support@selnora.app">support@selnora.app</a></li></ul></div>
     <div class="legal"><span>© 2026 Selnora Finance. All rights reserved.</span><span>A planning tool, not financial advice.</span></div>
   </div>
 </footer>
 
-<script>
-{
-  const g = document.getElementById("gallery");
-  const step = (d) => { const f = g.querySelector("figure"); if (f) g.scrollBy({ left: d * (f.getBoundingClientRect().width + 20), behavior: "smooth" }); };
-  document.getElementById("prev").addEventListener("click", () => step(-1));
-  document.getElementById("next").addEventListener("click", () => step(1));
-  g.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") { e.preventDefault(); step(1); } if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); } });
-}
-</script>
+
 </body>
 </html>

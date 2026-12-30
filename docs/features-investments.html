@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Investments in Selnora</title>
+<meta name="description" content="Track holdings, allocation, gains and contributions in Selnora Finance, with prices you enter.">
+<meta name="theme-color" content="#07090b">
+<link rel="canonical" href="https://selnora.app/features-investments.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Selnora Finance">
+<meta property="og:url" content="https://selnora.app/features-investments.html">
+<meta property="og:title" content="Investments in Selnora">
+<meta property="og:description" content="Track holdings, allocation, gains and contributions in Selnora Finance, with prices you enter.">
+<meta property="og:image" content="https://selnora.app/img/og-image.png?v=b14">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
+<link rel="stylesheet" href="styles.css?v=b18">
+<link rel="stylesheet" href="features.css?v=b18">
+<script src="features.js?v=b18" defer></script>
+<script>
+/* a refresh starts at the top of the page; going back returns to where you were */
+(() => { const n = performance.getEntriesByType("navigation")[0];
+  if (n && n.type === "reload") { history.scrollRestoration = "manual"; if (location.hash) history.replaceState(null, "", location.pathname + location.search); addEventListener("load", () => { scrollTo({ top: 0, behavior: "instant" }); history.scrollRestoration = "auto"; }); scrollTo(0, 0); } })();
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="./" aria-label="Selnora Finance home"><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="162" height="36"></a>
+    <ul>
+      <li><a href="features.html" aria-current="page">Features</a></li>
+      <li><a href="./#privacy">Privacy</a></li>
+      <li><a href="./#faq">FAQ</a></li>
+      <li><a href="support.html">Support</a></li>
+    </ul>
+    <a class="btn primary" href="./#waitlist">Join the list</a>
+  </div>
+</header>
+
+<main>
+<div class="wrap crumbs"><a href="features.html">Features</a><span aria-hidden="true">/</span>Investments</div>
+<section class="lead"><div class="wrap">
+  <a class="in" href="features.html#bigger">The bigger picture</a>
+  <h1>Your portfolio, without the noise.</h1>
+  <p class="lede">What you own, what it’s worth and how it’s split. No tickers racing past.</p>
+  <a class="btn primary" href="./#waitlist">Join the waiting list</a>
+</div></section>
+<section class="wrap big"><figure class="stage"><div class="tablet" style="view-transition-name:device"><div class="glass"><img class=on data-name="investments" src="img/screen-investments.webp?v=b18" width="1800" height="1350" alt="Investments with allocation, growth, contributions and holdings"><img data-name="holdings" src="img/screen-holdings.webp?v=b18" width="1800" height="1350" alt="A table of holdings with value, basis, gain and weight" loading=lazy></div></div><figcaption>Real Selnora Finance screen · Sample data</figcaption></figure>
+  <div class="looks" role="group" aria-label="Look closer at the screen"><button type="button" aria-pressed="true" data-show="investments" data-z="" data-t="Value, gains and contributions across your accounts.">The whole screen</button><button type="button" aria-pressed="false" data-show="investments" data-z="26,68,1.95" data-t="How your money is split between stocks, funds, bonds and the rest.">Allocation</button><button type="button" aria-pressed="false" data-show="investments" data-z="75,68,1.95" data-t="Your portfolio over the past 24 months.">Growth</button><button type="button" aria-pressed="false" data-show="holdings" data-z="50,46,1.05" data-t="Each holding with its value, cost, gain and share of the total.">Holdings</button></div><p class="told" aria-live="polite">Value, gains and contributions across your accounts.</p>
+</section>
+<section class="band"><div class="wrap life"><div><h2>Has the mix drifted?</h2><p>Stocks climb, bonds don’t, and a year later you’re taking more risk than you meant to. You enter the prices, and Selnora does the arithmetic.</p><p class=try>Change a price and watch the split move.</p></div><div class="board" data-tool="hold"><div class="big-n">Portfolio value<output aria-live="polite">$14,320</output></div><div class="bar"><i style="width:69.8%"></i></div><div class="pair"><div>Split<b class="split">70% stocks</b></div><div class="good">Gain<b class="gain">+$1,600</b></div></div><label class="slide"><span class="row2">Stock fund, 40 shares<output>$250</output></span><input type="range" min="120" max="420" value="250"></label><label class="slide"><span class="row2">Bond fund, 60 shares<output>$72</output></span><input type="range" min="50" max="100" value="72"></label><small>Illustration with made-up numbers.</small></div></div></section>
+
+<section class="band"><div class="wrap cando"><h2>What you can do.</h2><ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>See your real allocation</b>Across brokerage and retirement accounts.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Know your gains</b>For each holding and for the whole portfolio.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Follow your contributions</b>See what you added, month by month.</div></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>Import broker activity</b>Bring in a CSV export, or record it by hand.</div></li></ul></div></section>
+<section class="band" style="padding-top:0"><div class="wrap cando"><h2>Common questions</h2><div class="faq"><details><summary>Are prices updated for me?</summary><p>No. You enter prices yourself, and Selnora works out your gains and allocation from them.</p></details><details><summary>Can I trade in Selnora?</summary><p>No. Selnora helps you keep track. It isn’t a broker.</p></details><details><summary>Does Selnora tell me what to buy?</summary><p>No. It’s a planning tool, and nothing in it is financial advice.</p></details></div></div></section>
+<section class="band next" style="padding-top:0"><div class="wrap"><h2>Keep exploring</h2>
+  <a class="onward" href="features-goals.html"><div class="txt"><h3>Goals &amp; savings</h3><p>Put a date on what you’re saving for.</p><span>Open this topic →</span></div><div class="slab"><div class="tablet"><div class="glass"><img class=on data-name="goals" src="img/screen-goals.webp?v=b18" width="1800" height="1350" alt="" loading=lazy></div></div></div></a>
+  <div class="others"><a href="features-accounts.html">Accounts &amp; net worth</a><a href="features-budgets.html">Budgets</a><a href="features-cash-flow.html">Cash flow &amp; bills</a><a href="features-reports.html">Reports &amp; insights</a><a href="features-debt.html">Debt payoff</a><a href="features-import.html">Bring your data in</a><a href="features-currencies.html">Currencies &amp; languages</a><a href="features-backups.html">Backups &amp; privacy</a><a href="features-assistant.html">AI Assistant</a></div>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="171" height="38"><p>See your money clearly.</p><p class="origin">Forged in the Golden State.</p></div>
+    <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="./#privacy">Privacy</a></li><li><a href="./#faq">FAQ</a></li></ul></div>
+    <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="mailto:support@selnora.app">support@selnora.app</a></li></ul></div>
+    <div class="legal"><span>© 2026 Selnora Finance. All rights reserved.</span><span>A planning tool, not financial advice.</span></div>
+  </div>
+</footer>
+</body>
+</html>
