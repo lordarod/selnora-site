@@ -43,16 +43,23 @@ p{margin:0}
 .btn.ghost:hover{border-color:var(--mint);color:var(--ink)}
 .btn svg{width:18px;height:18px}
 
-/* nav */
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;align-items:center;gap:24px;min-height:68px;flex-wrap:wrap}
-.nav .logo img{height:36px;width:auto}
-.nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0;flex-wrap:wrap}
-.nav ul a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--dim);text-decoration:none;font-size:15px;border-radius:8px}
-.nav ul a:hover,.nav ul a[aria-current=page]{color:var(--ink);background:var(--panel2)}
-.nav .btn{min-height:40px;padding:0 16px;font-size:15px}
-/* phones and small windows: the links move to a swipeable row under the logo instead of disappearing */
-@media(max-width:860px){.nav .wrap{row-gap:2px;padding-top:10px;min-height:0}.nav .btn{margin-left:auto}.nav ul{order:3;flex-basis:100%;flex-wrap:nowrap;margin:0 -10px;padding:0 0 8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.nav ul::-webkit-scrollbar{display:none}.nav ul a{min-height:36px;padding:0 10px;font-size:14px;white-space:nowrap}}
+/* header, shared with the film home page */
+.nav{--side:clamp(20px,3vw,56px);position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px var(--side);font-size:15px;font-weight:500;background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav nav{display:flex;gap:clamp(16px,1.9vw,28px)}
+.nav nav a{padding:10px 0;color:var(--ink);text-decoration:none}
+.nav nav a:hover,.nav nav a[aria-current=page]{color:var(--mint)}
+.nav .logo img{width:150px;height:auto}
+.nav .join{justify-self:end;min-height:42px;padding:0 18px;border-radius:11px;font-size:15px}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:11px}
+.menu summary::-webkit-details-marker{display:none}
+.menu i,.menu i::before,.menu i::after{display:block;width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s}
+.menu i{position:relative}.menu i::before,.menu i::after{content:"";position:absolute;left:0}
+.menu i::before{top:-6px}.menu i::after{top:6px}
+.menu[open] i{background:none}.menu[open] i::before{transform:translateY(6px) rotate(45deg)}.menu[open] i::after{transform:translateY(-6px) rotate(-45deg)}
+.menu nav{position:absolute;right:0;top:52px;display:grid;gap:0;min-width:210px;padding:10px;border-radius:14px;background:#0b1114;border:1px solid var(--line2);box-shadow:0 24px 60px #000}
+.menu nav a{padding:12px 14px;border-radius:9px;font-size:17px}
+@media(max-width:1020px){.nav{display:flex;gap:8px;padding-block:10px}.nav .links{display:none}.menu{display:block}.nav .logo{margin-right:auto}.nav .logo img{width:132px}}
 
 /* hero */
 .hero{padding:clamp(48px,7vw,96px) 0 0;background:radial-gradient(1200px 520px at 50% 105%,rgba(64,227,181,.16),transparent 70%)}
@@ -164,25 +171,11 @@ p{margin:0}
 .waitlist input::placeholder{color:var(--mute);opacity:1}
 .waitlist .btn{align-self:flex-end;justify-content:center;cursor:pointer}
 @media(max-width:560px){.waitlist .btn{width:100%}}
-footer{border-top:1px solid var(--line);padding:40px 0 48px;color:var(--mute);font-size:14px}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:28px}
-footer img{height:38px;width:auto;margin-bottom:12px}
-footer h4{margin:0 0 10px;color:var(--ink);font-size:14px;font-weight:600}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-footer a{color:var(--dim);text-decoration:none}
-footer a:hover{color:var(--mint)}
-footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer .wrap>div:first-child{grid-column:1/-1}}
-footer .origin{margin:6px 0 0;font-size:13px;color:var(--mute);letter-spacing:.02em}
-footer .origin::before{content:"";display:inline-block;width:14px;height:1px;background:var(--mint);vertical-align:middle;margin-right:8px;opacity:.7}
-/* desktop: Product sits next to Help, and Help is centred over "A planning tool, not financial advice." */
-@media(min-width:701px){
-footer .wrap{grid-template-columns:minmax(0,1fr) auto auto;column-gap:64px}
-footer .wrap>div:nth-child(3){justify-self:center}
-footer .legal{display:grid;grid-template-columns:subgrid;column-gap:64px;align-items:center}
-footer .legal span:first-child{grid-column:1/3}
-footer .legal span:last-child{grid-column:3;white-space:nowrap}
-}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:18px 36px;padding:34px clamp(20px,3vw,56px);border-top:1px solid var(--line);background:var(--bg);font-size:14px;color:var(--dim)}
+footer nav{display:flex;gap:24px}
+footer nav a{padding:10px 0;color:var(--ink);text-decoration:none}footer nav a:hover{color:var(--mint)}
+footer p{margin:0 0 0 auto}
+@media(max-width:700px){footer p{margin-left:0}}
 
 /* legal and support pages */
 .doc{max-width:780px;margin-inline:auto;padding:clamp(40px,6vw,80px) 0 80px}
