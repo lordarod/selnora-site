@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="img/icon.svg?v=brand3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=brand3">
-<link rel="stylesheet" href="styles.css?v=b18">
+<link rel="stylesheet" href="styles.css?v=b21">
 <script>
 /* a refresh always starts at the top of the page; shared links to a section (#faq) still open there */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -19,16 +19,10 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 </head>
 <body>
 <header class="nav">
-  <div class="wrap">
-    <a class="logo" href="./" aria-label="Selnora Finance home"><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="162" height="36"></a>
-    <ul>
-      <li><a href="features.html">Features</a></li>
-      <li><a href="./#privacy">Privacy</a></li>
-      <li><a href="./#faq">FAQ</a></li>
-      <li><a href="support.html">Support</a></li>
-    </ul>
-    <a class="btn primary" href="./#waitlist">Join the list</a>
-  </div>
+  <nav class="links" aria-label="Main"><a href="./#look">The app</a><a href="features.html">Features</a><a href="./#privacy">Privacy</a><a href="./#faq">FAQ</a><a href="support.html">Support</a></nav>
+  <a class="logo" href="./" aria-label="Selnora Finance home"><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="150" height="33"></a>
+  <a class="btn primary join" href="./#waitlist">Join the list</a>
+  <details class="menu"><summary aria-label="Menu"><i></i></summary><nav aria-label="Menu"><a href="./#look">The app</a><a href="features.html">Features</a><a href="./#privacy">Privacy</a><a href="./#faq">FAQ</a><a href="support.html">Support</a></nav></details>
 </header>
 <main class="wrap"><article class="doc">
 <h1>Page not found</h1>
@@ -36,12 +30,9 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 <p><a class="btn primary" href="./">Back to Selnora Finance</a></p>
 </article></main>
 <footer>
-  <div class="wrap">
-    <div><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="171" height="38"><p>See your money clearly.</p><p class="origin">Forged in the Golden State.</p></div>
-    <div><h4>Product</h4><ul><li><a href="features.html">Features</a></li><li><a href="./#privacy">Privacy</a></li><li><a href="./#faq">FAQ</a></li></ul></div>
-    <div><h4>Help</h4><ul><li><a href="support.html">Support</a></li><li><a href="privacy.html">Privacy policy</a></li><li><a href="terms.html">Terms of use</a></li><li><a href="mailto:support@selnora.app">support@selnora.app</a></li></ul></div>
-    <div class="legal"><span>© 2026 Selnora Finance. All rights reserved.</span><span>A planning tool, not financial advice.</span></div>
-  </div>
+  <div class="mark"><img src="img/logo.svg?v=brand3" alt="Selnora Finance" width="150" height="33"><span>Forged in the Golden State.</span></div>
+  <nav aria-label="Footer"><a href="support.html">Support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav>
+  <p>© 2026 Selnora Finance. A planning tool, not financial advice.</p>
 </footer>
 </body>
 </html>
