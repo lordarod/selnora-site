@@ -17,13 +17,13 @@
   let from = null;
   addEventListener("click", (e) => { from = e.target.closest?.(".poster"); }, true);
   addEventListener("pageswap", (e) => {
-    if (!e.viewTransition) return; const p = field ? from : find(e.activation?.entry?.url);
+    if (!e.viewTransition) return; e.viewTransition.ready.catch(() => {}); e.viewTransition.finished.catch(() => {}); const p = field ? from : find(e.activation?.entry?.url);
     if (p) { name(field, "none", "none"); name(p, "field", "art"); }
   });
   addEventListener("pagereveal", (e) => {
     $$(".poster").forEach((p) => name(p, "", "")); name(field, "", "");
     if (!e.viewTransition || field) return; const p = find(window.navigation?.activation?.from?.url);
-    if (p) { name(p, "field", "art"); e.viewTransition.finished.finally(() => name(p, "", "")); }
+    if (p) { name(p, "field", "art"); e.viewTransition.finished.catch(() => {}).then(() => name(p, "", "")); }
   });
 
   /* the iPad follows the step you are reading */
